@@ -2164,6 +2164,712 @@
      ]
     }
    ],
+   "examples_by_cause": {
+    "different people paged": [
+     {
+      "team": "api",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "api",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",api__default_1,",
+      "cause": "different people paged",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "nina.xu@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        5,
+        "ben.ito@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "data",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",data__default_1,",
+      "cause": "different people paged",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "sara.jensen@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        5,
+        "lena.varga@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "devex",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "devex",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",devex__default_0,",
+      "cause": "different people paged",
+      "opsgenie": [
+       [
+        0,
+        "vik.fischer@example.com"
+       ],
+       [
+        5,
+        "cal.weber@example.com"
+       ],
+       [
+        5,
+        "maya.patel@example.com"
+       ],
+       [
+        5,
+        "uma.garcia@example.com"
+       ],
+       [
+        15,
+        "uma.garcia@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "vik.fischer@example.com"
+       ],
+       [
+        5,
+        "vik.fischer@example.com"
+       ],
+       [
+        15,
+        "uma.garcia@example.com"
+       ]
+      ]
+     }
+    ],
+    "missing pages in incident.io": [
+     {
+      "team": "api",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "api",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",api__default_1,",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ito@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "data",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",data__default_1,",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "lena.varga@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "growth",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "growth",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",growth__default_1,",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "fay.bose@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "amir.brennan@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "fay.bose@example.com"
+       ]
+      ]
+     }
+    ],
+    "extra pages in incident.io": [
+     {
+      "team": "api",
+      "at": "2027-02-01T06:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "api",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",api__default_1,",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "nina.xu@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "nina.xu@example.com"
+       ],
+       [
+        5,
+        "nina.xu@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "billing",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "billing",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",billing__working_hours_0,billing__default_1,",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "gia.xu@example.com"
+       ],
+       [
+        10,
+        "isla.zhang@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "dev.xu@example.com"
+       ],
+       [
+        0,
+        "gia.xu@example.com"
+       ],
+       [
+        5,
+        "isla.zhang@example.com"
+       ],
+       [
+        10,
+        "isla.zhang@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "checkout",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "checkout",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [
+        "db"
+       ],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",checkout__database_1,checkout__default_4,",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "noah.nakamura@example.com"
+       ],
+       [
+        5,
+        "finn.ueda@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "finn.ueda@example.com"
+       ],
+       [
+        0,
+        "noah.nakamura@example.com"
+       ],
+       [
+        5,
+        "finn.ueda@example.com"
+       ],
+       [
+        10,
+        "ivan.lopez134@example.com"
+       ]
+      ]
+     }
+    ],
+    "paged in incident.io, not in Opsgenie": [
+     {
+      "team": "api",
+      "at": "2027-02-02T01:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "api",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",api__default_1,",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "checkout",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "checkout",
+       "message": "[test] CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",checkout__ignore_test_alerts_0,checkout__default_4,",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        0,
+        "finn.ueda@example.com"
+       ],
+       [
+        10,
+        "ivan.lopez134@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-02T01:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "data",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",data__default_1,",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ]
+     }
+    ],
+    "someone paged twice": [
+     {
+      "team": "billing",
+      "at": "2027-02-01T14:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "billing",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",billing__working_hours_0,billing__default_1,",
+      "cause": "someone paged twice",
+      "opsgenie": [
+       [
+        0,
+        "gia.xu@example.com"
+       ],
+       [
+        5,
+        "isla.zhang@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "gia.xu@example.com"
+       ],
+       [
+        0,
+        "gia.xu@example.com"
+       ],
+       [
+        5,
+        "isla.zhang@example.com"
+       ],
+       [
+        10,
+        "isla.zhang@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "checkout",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "checkout",
+       "message": "CPU above 90% on host-17",
+       "priority": "P1",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",checkout__urgent_2,checkout__default_4,",
+      "cause": "someone paged twice",
+      "opsgenie": [
+       [
+        0,
+        "finn.ueda@example.com"
+       ],
+       [
+        10,
+        "ivan.lopez134@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "finn.ueda@example.com"
+       ],
+       [
+        0,
+        "finn.ueda@example.com"
+       ],
+       [
+        10,
+        "ivan.lopez134@example.com"
+       ],
+       [
+        10,
+        "ivan.lopez134@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "fraud",
+      "at": "2027-02-01T14:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "fraud",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",fraud__working_hours_0,fraud__default_1,",
+      "cause": "someone paged twice",
+      "opsgenie": [
+       [
+        0,
+        "wren.xu@example.com"
+       ],
+       [
+        5,
+        "uma.ekwueme@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "wren.xu@example.com"
+       ],
+       [
+        0,
+        "wren.xu@example.com"
+       ],
+       [
+        5,
+        "uma.ekwueme@example.com"
+       ],
+       [
+        10,
+        "uma.ekwueme@example.com"
+       ]
+      ]
+     }
+    ]
+   },
    "route_errors": 0,
    "label": "naive",
    "review_items": 0,
@@ -4019,6 +4725,596 @@
      ]
     }
    ],
+   "examples_by_cause": {
+    "missing pages in incident.io": [
+     {
+      "team": "api",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "api",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "api__default_1",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "data",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "data__default_1",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "growth",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "growth",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "growth__default_1",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "fay.bose@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "amir.brennan@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "fay.bose@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ]
+     }
+    ],
+    "extra pages in incident.io": [
+     {
+      "team": "api",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "api",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "api__default_1",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "ben.ito@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "nina.xu@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "data",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "data__default_1",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "lena.varga@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "sara.jensen@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "notifications",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "notifications",
+       "message": "[cron] billing rollup failed",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "notifications__default_1",
+      "cause": "extra pages in incident.io",
+      "opsgenie": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "finn.brennan@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        0,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        0,
+        "chloe.garcia@example.com"
+       ],
+       [
+        0,
+        "finn.brennan@example.com"
+       ],
+       [
+        0,
+        "nina.chen@example.com"
+       ],
+       [
+        0,
+        "ravi.adler@example.com"
+       ],
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "kira.fischer@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "finn.diaz@example.com"
+       ]
+      ]
+     }
+    ],
+    "paged in incident.io, not in Opsgenie": [
+     {
+      "team": "api",
+      "at": "2027-02-02T01:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "api",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "api__default_1",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "ben.ito@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "gia.diaz@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "data",
+      "at": "2027-02-02T01:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "data",
+       "message": "etl-orders",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "data__default_1",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "lena.varga@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "eli.okafor@example.com"
+       ]
+      ]
+     },
+     {
+      "team": "notifications",
+      "at": "2027-02-02T01:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "notifications",
+       "message": "[cron] billing rollup failed",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": "notifications__default_1",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        5,
+        "ben.ekwueme@example.com"
+       ],
+       [
+        5,
+        "chloe.garcia@example.com"
+       ],
+       [
+        5,
+        "finn.brennan@example.com"
+       ],
+       [
+        5,
+        "nina.chen@example.com"
+       ],
+       [
+        5,
+        "ravi.adler@example.com"
+       ],
+       [
+        30,
+        "finn.diaz@example.com"
+       ]
+      ]
+     }
+    ]
+   },
    "route_errors": 0,
    "label": "checked",
    "review_items": 12,

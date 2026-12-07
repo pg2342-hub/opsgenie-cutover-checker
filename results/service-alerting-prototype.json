@@ -1344,6 +1344,74 @@
      ]
     }
    ],
+   "examples_by_cause": {
+    "missing pages in incident.io": [
+     {
+      "team": "test",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "test",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",test__test_routing_0,",
+      "cause": "missing pages in incident.io",
+      "opsgenie": [
+       [
+        5,
+        "admin@example.com"
+       ],
+       [
+        10,
+        "admin@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        10,
+        "admin@example.com"
+       ]
+      ]
+     }
+    ],
+    "different people paged": [
+     {
+      "team": "test",
+      "at": "2027-02-01T00:00:00Z",
+      "ack_after_min": 3,
+      "alert": {
+       "team": "test",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",test__test_routing_0,",
+      "cause": "different people paged",
+      "opsgenie": [
+       [
+        5,
+        "admin@example.com"
+       ]
+      ],
+      "incident_io": [
+       [
+        10,
+        "admin@example.com"
+       ]
+      ]
+     }
+    ]
+   },
    "route_errors": 0,
    "label": "naive",
    "review_items": 0,
@@ -1357,6 +1425,7 @@
    "by_cause": {},
    "by_team": {},
    "examples": [],
+   "examples_by_cause": {},
    "route_errors": 0,
    "label": "checked",
    "review_items": 0,

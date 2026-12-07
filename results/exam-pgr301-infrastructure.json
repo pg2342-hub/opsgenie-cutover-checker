@@ -979,6 +979,34 @@
      ]
     }
    ],
+   "examples_by_cause": {
+    "paged in incident.io, not in Opsgenie": [
+     {
+      "team": "Exam Team",
+      "at": "2027-02-01T04:00:00Z",
+      "ack_after_min": null,
+      "alert": {
+       "team": "Exam Team",
+       "message": "CPU above 90% on host-17",
+       "priority": "P3",
+       "tags": [],
+       "details": {},
+       "source": "datadog",
+       "entity": "host-17",
+       "description": ""
+      },
+      "route_key": ",exam_team__default_implied_99,",
+      "cause": "paged in incident.io, not in Opsgenie",
+      "opsgenie": [],
+      "incident_io": [
+       [
+        0,
+        "lagasild_opsgenie_first_user@protonmail.com"
+       ]
+      ]
+     }
+    ]
+   },
    "route_errors": 0,
    "label": "naive",
    "review_items": 0,
@@ -992,6 +1020,7 @@
    "by_cause": {},
    "by_team": {},
    "examples": [],
+   "examples_by_cause": {},
    "route_errors": 0,
    "label": "checked",
    "review_items": 0,

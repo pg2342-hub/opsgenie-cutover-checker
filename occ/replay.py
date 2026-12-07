@@ -176,7 +176,7 @@ def replay(org_raw: dict, tf: dict, label: str, max_examples: int = 40) -> dict:
                  for v in _field_values(a, c))
     keys = route_keys(ws.js, [{k: v for k, v in a.items() if k != "_t"} for a in alerts])
     results = {"alerts": 0, "scenarios": 0, "same": 0, "different": 0, "by_cause": Counter(), "by_team": Counter(),
-               "examples": [], "route_errors": sum(1 for k in keys if k.startswith("ERROR"))}
+               "examples": [], "examples_by_cause": {}, "route_errors": sum(1 for k in keys if k.startswith("ERROR"))}
     for a, key in zip(alerts, keys):
         results["alerts"] += 1
         for ack in (None, ACK_AFTER):
@@ -190,14 +190,19 @@ def replay(org_raw: dict, tf: dict, label: str, max_examples: int = 40) -> dict:
             cause = classify(og, io)
             results["by_cause"][cause] += 1
             results["by_team"][a["team"]] += 1
-            if len(results["examples"]) < max_examples:
-                results["examples"].append({
+            ebc = results["examples_by_cause"].setdefault(cause, [])
+            if len(results["examples"]) < max_examples or (len(ebc) < 3 and not any(e["team"] == a["team"] for e in ebc)):
+                ex = {
                     "team": a["team"], "at": iso(a["_t"]), "ack_after_min": ack,
                     "alert": {k: v for k, v in a.items() if k not in ("_t",)},
                     "route_key": key, "cause": cause,
                     "opsgenie": sorted([m, u] for (m, u), n in og.items() for _ in range(n)),
                     "incident_io": sorted([m, u] for (m, u), n in io.items() for _ in range(n)),
-                })
+                }
+                if len(results["examples"]) < max_examples:
+                    results["examples"].append(ex)
+                if len(ebc) < 3 and not any(e["team"] == a["team"] for e in ebc):
+                    ebc.append(ex)
     results["by_cause"] = dict(results["by_cause"])
     results["by_team"] = dict(results["by_team"])
     results["label"] = label
