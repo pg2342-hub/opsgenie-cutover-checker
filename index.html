@@ -88,7 +88,7 @@ button.tile[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px v
 <main>
 <div class="head">
 <h1>Opsgenie cutover checker</h1>
-<p class="lead">Opsgenie shuts off on April 5, 2027. This tool ports an Opsgenie on-call setup (schedules, escalations and team routing rules) to incident.io Terraform, sends a week of alerts through both, and compares who gets paged, minute by minute. Anything it cannot port exactly goes on a review sheet, where Claude drafts an answer, code checks the draft, and an engineer signs it off.</p>
+<p class="lead">Opsgenie shuts off on April 5, 2027. This tool ports an Opsgenie on-call setup (schedules, escalations and team routing rules) to incident.io Terraform, simulates a week of alerts against both setups, and compares who gets paged, minute by minute. Each side is a model of the system's documented behavior; no live account is called. Anything it cannot port exactly goes on a review sheet, where Claude drafts an answer, code checks the draft, and an engineer signs it off.</p>
 </div>
 
 <section class="board" id="board" aria-labelledby="verdict-h">
