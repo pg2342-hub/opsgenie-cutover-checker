@@ -129,7 +129,8 @@ class Workspace:
                 elif "branch" in n:
                     w = wh[n["branch"]["if"]["working_hours_active"]]
                     active = intervals_active(w["weekday_intervals"], t0 + timedelta(minutes=cursor), w["timezone"])
-                    return run_seq(n["branch"]["then"] if active else n["branch"]["else"])
+                    nxt = n["branch"]["then"] if active else n["branch"].get("else")
+                    return run_seq(nxt) if nxt else False
                 elif "loop" in n:
                     back = n["loop"]["back_to"]
                     if loops[back] < n["loop"]["times"]:

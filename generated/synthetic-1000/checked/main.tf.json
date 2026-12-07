@@ -2790,6 +2790,12 @@
    "noah_fischer993": {
     "email": "noah.fischer993@example.com"
    }
+  },
+  "incident_rich_text": {
+   "opsgenie_forward": {
+    "feature_set": "rich",
+    "markdown": "{{payload.description}}"
+   }
   }
  },
  "resource": {
@@ -14753,7 +14759,13 @@
   "incident_alert_source": {
    "opsgenie_forward": {
     "name": "Alerts (parallel run)",
-    "source_type": "http"
+    "source_type": "http",
+    "title": {
+     "literal": "{{payload.message}}"
+    },
+    "description": {
+     "literal": "${data.incident_rich_text.opsgenie_forward.json}"
+    }
    }
   },
   "incident_alert_attribute": {
@@ -14960,8 +14972,7 @@
          "if": {
           "working_hours_active": "web_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -14974,9 +14985,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -15448,8 +15456,7 @@
          "if": {
           "working_hours_active": "billing_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -15462,9 +15469,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -15936,8 +15940,7 @@
          "if": {
           "working_hours_active": "network_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -15950,9 +15953,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -16424,8 +16424,7 @@
          "if": {
           "working_hours_active": "fraud_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -16438,9 +16437,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -16912,8 +16908,7 @@
          "if": {
           "working_hours_active": "maps_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -16926,9 +16921,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -17400,8 +17392,7 @@
          "if": {
           "working_hours_active": "web_2_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -17414,9 +17405,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -17888,8 +17876,7 @@
          "if": {
           "working_hours_active": "billing_2_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -17902,9 +17889,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -18376,8 +18360,7 @@
          "if": {
           "working_hours_active": "network_2_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -18390,9 +18373,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -18864,8 +18844,7 @@
          "if": {
           "working_hours_active": "fraud_2_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -18878,9 +18857,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -19352,8 +19328,7 @@
          "if": {
           "working_hours_active": "maps_2_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -19366,9 +19341,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -19840,8 +19812,7 @@
          "if": {
           "working_hours_active": "web_3_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -19854,9 +19825,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -20328,8 +20296,7 @@
          "if": {
           "working_hours_active": "billing_3_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -20342,9 +20309,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -20816,8 +20780,7 @@
          "if": {
           "working_hours_active": "network_3_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -20830,9 +20793,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -21304,8 +21264,7 @@
          "if": {
           "working_hours_active": "fraud_3_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -21318,9 +21277,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -21792,8 +21748,7 @@
          "if": {
           "working_hours_active": "maps_3_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -21806,9 +21761,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -22280,8 +22232,7 @@
          "if": {
           "working_hours_active": "web_4_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -22294,9 +22245,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -22768,8 +22716,7 @@
          "if": {
           "working_hours_active": "billing_4_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -22782,9 +22729,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -23256,8 +23200,7 @@
          "if": {
           "working_hours_active": "network_4_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -23270,9 +23213,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -23744,8 +23684,7 @@
          "if": {
           "working_hours_active": "fraud_4_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -23758,9 +23697,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -24232,8 +24168,7 @@
          "if": {
           "working_hours_active": "maps_4_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -24246,9 +24181,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -24720,8 +24652,7 @@
          "if": {
           "working_hours_active": "web_5_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -24734,9 +24665,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -25208,8 +25136,7 @@
          "if": {
           "working_hours_active": "billing_5_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -25222,9 +25149,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -25696,8 +25620,7 @@
          "if": {
           "working_hours_active": "network_5_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -25710,9 +25633,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [

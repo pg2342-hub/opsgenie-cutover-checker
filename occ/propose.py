@@ -78,7 +78,7 @@ NOT_CLOSED_SCHEMA = {
 }
 
 # Near misses every rewrite is checked on, on top of Claude's strings and the replay strings.
-PROBES = ["", " ", "\n", "x", "X", "a b", "etl-", "ETL-orders", "etl-orders\n", "db-1", "db-", "db-42 x",
+PROBES = ["", " ", "\n", "\r", "x\r", "db-1\r", "etl-orders\r\n", "x", "X", "a b", "etl-", "ETL-orders", "etl-orders\n", "db-1", "db-", "db-42 x",
           "DB-42 primary", "disk FULL on h", "Disk FULL on h", "DISK FULL on h", "Disk full on h", "disk Full on h",
           "[cron] x", "[CRON] x", "cron x", "[cron]x", "api-checkout 503", "api-checkout 503 x", "api-Check 500",
           "api-chec1 503", "api- 503", "api-é 503"]
@@ -231,6 +231,7 @@ def main():
     ap.add_argument("--runs", type=int, default=3, help="independent drafts per item (3 for the final pass)")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--dry-run", action="store_true", help="write the requests, call nothing")
+    ap.add_argument("--recheck", action="store_true", help="re-run the code checks on saved drafts, call nothing")
     ap.add_argument("--only-failed", action="store_true", help="redo only items that failed the last check")
     a = ap.parse_args()
     from .run_inputs import load_orgs
@@ -246,8 +247,12 @@ def main():
     print(len(items), "items,", len(reqs), "requests")
     if a.dry_run:
         return
-    drafts, usage = run_batch(reqs)
-    (OUT / "drafts.json").write_text(json.dumps(drafts, indent=1, sort_keys=True) + "\n")
+    if a.recheck:
+        drafts = json.loads((OUT / "drafts.json").read_text())
+        usage = json.loads((OUT / "usage.json").read_text())
+    else:
+        drafts, usage = run_batch(reqs)
+        (OUT / "drafts.json").write_text(json.dumps(drafts, indent=1, sort_keys=True) + "\n")
     checked = []
     for i in items:
         h = hashlib.sha1(i["key"].encode()).hexdigest()[:16]

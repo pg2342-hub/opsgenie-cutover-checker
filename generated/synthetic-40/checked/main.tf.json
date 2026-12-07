@@ -123,6 +123,12 @@
    "sara_chen": {
     "email": "sara.chen@example.com"
    }
+  },
+  "incident_rich_text": {
+   "opsgenie_forward": {
+    "feature_set": "rich",
+    "markdown": "{{payload.description}}"
+   }
   }
  },
  "resource": {
@@ -450,7 +456,13 @@
   "incident_alert_source": {
    "opsgenie_forward": {
     "name": "Alerts (parallel run)",
-    "source_type": "http"
+    "source_type": "http",
+    "title": {
+     "literal": "{{payload.message}}"
+    },
+    "description": {
+     "literal": "${data.incident_rich_text.opsgenie_forward.json}"
+    }
    }
   },
   "incident_alert_attribute": {
@@ -657,8 +669,7 @@
          "if": {
           "working_hours_active": "web_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -671,9 +682,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [

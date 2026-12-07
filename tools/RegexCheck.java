@@ -1,7 +1,7 @@
 import java.io.*;
 import java.util.regex.*;
 
-// Reads lines "pattern<TAB>value" (both JSON-escaped with \t \n \\ only) and prints
+// Reads lines "pattern<TAB>value" (escaped with \t \n \r \\ only, so a value can hold line breaks) and prints
 // "true" or "false" per line: Java's String.matches, which is what Opsgenie runs.
 public class RegexCheck {
     static String unesc(String s) {
@@ -10,7 +10,7 @@ public class RegexCheck {
             char c = s.charAt(i);
             if (c == '\\' && i + 1 < s.length()) {
                 char n = s.charAt(++i);
-                if (n == 't') b.append('\t'); else if (n == 'n') b.append('\n'); else b.append(n);
+                if (n == 't') b.append('\t'); else if (n == 'n') b.append('\n'); else if (n == 'r') b.append('\r'); else b.append(n);
             } else b.append(c);
         }
         return b.toString();

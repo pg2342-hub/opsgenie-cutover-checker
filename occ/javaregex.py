@@ -17,7 +17,7 @@ def needs_model(pattern: str) -> bool:
 
 
 def _esc(s: str) -> str:
-    return s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n")
+    return s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r")
 
 
 def java_matches(pairs: list[tuple[str, str]]) -> list[str]:

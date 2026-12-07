@@ -8,7 +8,22 @@ This tool ports a whole Opsgenie setup (schedules, rotations, escalations, team 
 
 ## What the replay found
 
-<!-- RESULTS -->
+| Org | People | Routing rules | Scenarios | One-to-one port differs | Checker's port differs | With reviewed drafts |
+|---|---:|---:|---:|---:|---:|---:|
+| Synthetic, 1,000 people | 1,000 | 272 | 35,398 | 25,655 | 3,101 | 3,476 |
+| Synthetic, 200 people | 200 | 56 | 7,322 | 5,360 | 578 | 616 |
+| Synthetic, 40 people | 40 | 11 | 1,316 | 1,012 | 165 | 152 |
+| cloudposse-example | 2 | 2 | 256 | 0 | 0 | 0 |
+| dominigeiger-infra | 2 | 1 | 394 | 0 | 0 | 0 |
+| exam-pgr301-infrastructure | 3 | 1 | 146 | 90 | 0 | 0 |
+| pgr301-exam-infrastructure | 3 | 2 | 322 | 0 | 0 | 0 |
+| service-alerting-prototype | 2 | 1 | 250 | 208 | 0 | 0 |
+
+- A one-to-one port changes who gets paged in 72% of scenarios in the 1,000 person org (25,655 of 35,398). The causes are overlapping rules paging twice, team participants dropped, and "next on-call" paging the current person.
+- On the two public configs that use features a naive port drops, an ended rotation and "next on-call", the naive port differs in 90 of 146 and 208 of 250 scenarios. The checker's port differs in none.
+- The checker's port leaves Java-only regexes and steps that page until an alert is closed to review. Claude drafted all 6 distinct items, 3 times each, for $0.23 on the Batches API. All 5 regex rewrites agreed with Java on every test string (53 to 75 strings each) in all 3 drafts. All 3 drafts picked the same option for the until-closed steps.
+- With the drafts applied, every remaining difference is a page after an acknowledgement from an until-closed step. The drafts move those to a workflow the team builds, so they stay open on the review sheet.
+
 
 ## How it works
 

@@ -120,6 +120,12 @@
    "sara_chen": {
     "email": "sara.chen@example.com"
    }
+  },
+  "incident_rich_text": {
+   "opsgenie_forward": {
+    "feature_set": "rich",
+    "markdown": "{{payload.description}}"
+   }
   }
  },
  "resource": {
@@ -447,7 +453,13 @@
   "incident_alert_source": {
    "opsgenie_forward": {
     "name": "Alerts (parallel run)",
-    "source_type": "http"
+    "source_type": "http",
+    "title": {
+     "literal": "{{payload.message}}"
+    },
+    "description": {
+     "literal": "${data.incident_rich_text.opsgenie_forward.json}"
+    }
    }
   },
   "incident_alert_attribute": {
@@ -471,7 +483,7 @@
      "operation": [
       {
        "parse": {
-        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"platform\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"platform__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"platform__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"platform__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:checkout\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"platform__checkout_non_prod_3\";\n    if (true) return \"platform__default_4\";\n    return 'none';\n  }\n  if (t === \"payments\") {\n    if (true) return \"payments__default_0\";\n    return 'none';\n  }\n  if (t === \"web\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"web__default_1\";\n      return \"web__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"web__default_1\";\n    return 'none';\n  }\n  if (t === \"data\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"data__batch_jobs_0\";\n    if (true) return \"data__default_1\";\n    return 'none';\n  }\n  if (t === \"mobile\") {\n    if (true) return \"mobile__default_0\";\n    return 'none';\n  }\n  return 'none';\n})($)",
+        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"platform\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"platform__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^[dD][iI][sS][kK] FULL on [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"platform__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"platform__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:checkout\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"platform__checkout_non_prod_3\";\n    if (true) return \"platform__default_4\";\n    return 'none';\n  }\n  if (t === \"payments\") {\n    if (true) return \"payments__default_0\";\n    return 'none';\n  }\n  if (t === \"web\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"web__default_1\";\n      return \"web__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"web__default_1\";\n    return 'none';\n  }\n  if (t === \"data\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"data__batch_jobs_0\";\n    if (true) return \"data__default_1\";\n    return 'none';\n  }\n  if (t === \"mobile\") {\n    if (true) return \"mobile__default_0\";\n    return 'none';\n  }\n  return 'none';\n})($)",
         "as": "String"
        }
       }
@@ -654,8 +666,7 @@
          "if": {
           "working_hours_active": "web_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -668,9 +679,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [

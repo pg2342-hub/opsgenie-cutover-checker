@@ -330,7 +330,10 @@ class Port:
         rules_by_team: dict[str, list] = {}
         for r in self.org["routing_rules"]:
             rules_by_team.setdefault(r["team"], []).append(r)
-        src = self.res("incident_alert_source", "opsgenie_forward", {"name": "Alerts (parallel run)", "source_type": "http"})
+        self.tf["data"]["incident_rich_text"] = {"opsgenie_forward": {"feature_set": "rich", "markdown": "{{payload.description}}"}}
+        src = self.res("incident_alert_source", "opsgenie_forward", {
+            "name": "Alerts (parallel run)", "source_type": "http", "title": {"literal": "{{payload.message}}"},
+            "description": {"literal": "${data.incident_rich_text.opsgenie_forward.json}"}})
         attr = self.res("incident_alert_attribute", "opsgenie_route", {"name": "Opsgenie route", "type": "String", "array": False})
         team_attr = self.res("incident_alert_attribute", "opsgenie_team", {"name": "Opsgenie team", "type": "String", "array": False})
         js_lines = ["(function (a) {", "  var t = a.team;"]
@@ -431,12 +434,12 @@ class Port:
     def hours_branch_path(self, name, rule, then_path, else_path, wh_id) -> str:
         tz = rule.get("timezone") or "UTC"
         wins = to_working_intervals(rule["time_restriction"])
-        seqs = {"main": {"nodes": [{"branch": {"if": {"working_hours_active": wh_id}, "then": "in_hours", "else": "out_of_hours"}}]},
+        br = {"if": {"working_hours_active": wh_id}, "then": "in_hours"}
+        seqs = {"main": {"nodes": [{"branch": br}]},
                 "in_hours": {"nodes": [{"escalation_path": {"escalation_path_id": then_path}}]}}
-        if else_path:
+        if else_path:  # without an else, the path ends outside working hours
+            br["else"] = "out_of_hours"
             seqs["out_of_hours"] = {"nodes": [{"escalation_path": {"escalation_path_id": else_path}}]}
-        else:
-            seqs["out_of_hours"] = {"nodes": []}
         body = {"name": name, "start": "main", "sequences": seqs,
                 "working_hours": [{"id": wh_id, "name": rule["name"], "timezone": tz, "weekday_intervals": wins}]}
         return self.res("incident_escalation_path", slug(name), body)

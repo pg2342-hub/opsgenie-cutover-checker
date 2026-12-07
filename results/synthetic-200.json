@@ -5323,18 +5323,16 @@
   "reviewed": {
    "alerts": 3661,
    "scenarios": 7322,
-   "same": 6616,
-   "different": 706,
+   "same": 6706,
+   "different": 616,
    "by_cause": {
-    "missing pages in incident.io": 616,
-    "extra pages in incident.io": 64,
-    "paged in incident.io, not in Opsgenie": 26
+    "missing pages in incident.io": 616
    },
    "by_team": {
     "api": 154,
     "data": 154,
     "growth": 154,
-    "notifications": 244
+    "notifications": 154
    },
    "examples": [
     {
@@ -8319,131 +8317,6 @@
        ]
       ]
      }
-    ],
-    "extra pages in incident.io": [
-     {
-      "team": "notifications",
-      "at": "2027-02-01T00:00:00Z",
-      "ack_after_min": null,
-      "alert": {
-       "team": "notifications",
-       "message": "[cron] billing rollup failed",
-       "priority": "P3",
-       "tags": [],
-       "details": {},
-       "source": "datadog",
-       "entity": "host-17",
-       "description": ""
-      },
-      "route_key": "notifications__default_1",
-      "cause": "extra pages in incident.io",
-      "opsgenie": [
-       [
-        0,
-        "ben.ekwueme@example.com"
-       ],
-       [
-        0,
-        "chloe.garcia@example.com"
-       ],
-       [
-        0,
-        "finn.brennan@example.com"
-       ],
-       [
-        0,
-        "nina.chen@example.com"
-       ],
-       [
-        0,
-        "ravi.adler@example.com"
-       ]
-      ],
-      "incident_io": [
-       [
-        0,
-        "ben.ekwueme@example.com"
-       ],
-       [
-        0,
-        "chloe.garcia@example.com"
-       ],
-       [
-        0,
-        "finn.brennan@example.com"
-       ],
-       [
-        0,
-        "nina.chen@example.com"
-       ],
-       [
-        0,
-        "ravi.adler@example.com"
-       ],
-       [
-        5,
-        "ben.ekwueme@example.com"
-       ],
-       [
-        5,
-        "chloe.garcia@example.com"
-       ],
-       [
-        5,
-        "kira.fischer@example.com"
-       ],
-       [
-        5,
-        "nina.chen@example.com"
-       ],
-       [
-        5,
-        "ravi.adler@example.com"
-       ]
-      ]
-     }
-    ],
-    "paged in incident.io, not in Opsgenie": [
-     {
-      "team": "notifications",
-      "at": "2027-02-02T01:00:00Z",
-      "ack_after_min": null,
-      "alert": {
-       "team": "notifications",
-       "message": "[cron] billing rollup failed",
-       "priority": "P3",
-       "tags": [],
-       "details": {},
-       "source": "datadog",
-       "entity": "host-17",
-       "description": ""
-      },
-      "route_key": "notifications__default_1",
-      "cause": "paged in incident.io, not in Opsgenie",
-      "opsgenie": [],
-      "incident_io": [
-       [
-        5,
-        "ben.ekwueme@example.com"
-       ],
-       [
-        5,
-        "chloe.garcia@example.com"
-       ],
-       [
-        5,
-        "finn.brennan@example.com"
-       ],
-       [
-        5,
-        "nina.chen@example.com"
-       ],
-       [
-        5,
-        "ravi.adler@example.com"
-       ]
-      ]
-     }
     ]
    },
    "route_errors": 0,
@@ -8463,8 +8336,8 @@
    "kind": "java_regex",
    "where": "platform/database",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^[dD][iI][sS][kK] FULL on [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {
@@ -8481,8 +8354,8 @@
    "kind": "java_regex",
    "where": "search/database",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^[dD][iI][sS][kK] FULL on [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {
@@ -8490,8 +8363,8 @@
    "kind": "java_regex",
    "where": "messaging/database",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^api-[A-Za-z]+ 5[0-9]{2}[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {
@@ -8508,8 +8381,8 @@
    "kind": "java_regex",
    "where": "checkout/database",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^db-\\\\d+(?![0-9A-Za-z_])[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {
@@ -8517,8 +8390,8 @@
    "kind": "java_regex",
    "where": "notifications/batch jobs",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^\\\\[cron\\\\] [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {
@@ -8526,8 +8399,8 @@
    "kind": "java_regex",
    "where": "security/database",
    "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
-   "draft": "",
-   "check": "failed code check",
+   "draft": "{\"pattern\": \"^db-\\\\d+(?![0-9A-Za-z_])[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"flags\": \"\"}",
+   "check": "passed code check",
    "signed_off_by": ""
   },
   {

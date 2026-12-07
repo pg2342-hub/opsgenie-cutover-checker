@@ -259,7 +259,7 @@ function render(){
  const big=D.orgs.find(o=>o.key==="synthetic-1000");
  const tk={naive:`Porting each Opsgenie object to its closest incident.io object, one by one, changes who gets paged in most scenarios. In the 1,000 person org, ${fmt(big.v.naive.diff)} of ${fmt(big.v.naive.scen)} differ.`,
   checked:`The checker's port matches Opsgenie wherever it can decide on its own. What is left comes from ${fmt(t.r)} open review items: Java regexes it will not guess at, and steps that page until an alert is closed.`,
-  reviewed:`With the drafts that passed the code checks applied, the remaining differences are the ones a person has to decide. Each draft still needs an engineer's sign-off before the switch.`};
+  reviewed:`With Claude's drafts applied, all ${D.drafts.filter(d=>d.kind==="java_regex").length} regex rewrites match Java, and every remaining difference is a page after an acknowledgement from a step that pages until the alert is closed. The drafts move those steps to a workflow the team still has to build, and an engineer signs off each draft.`};
  document.getElementById("takeaway").textContent=tk[view]||"";
  const order=CAUSES.filter(c=>t.c[c]);
  document.getElementById("stack").innerHTML=order.map(c=>`<i class="c${CAUSES.indexOf(c)}" style="width:${t.c[c]/t.s*100}%"></i>`).join("")+`<i class="csame" style="width:${(t.s-t.d)/t.s*100}%"></i>`;

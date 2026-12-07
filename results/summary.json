@@ -31,11 +31,9 @@
   },
   "reviewed": {
    "scenarios": 35398,
-   "different": 4301,
+   "different": 3476,
    "by_cause": {
-    "missing pages in incident.io": 3476,
-    "extra pages in incident.io": 597,
-    "paged in incident.io, not in Opsgenie": 228
+    "missing pages in incident.io": 3476
    },
    "review_items": 55,
    "route_errors": 0
@@ -73,11 +71,9 @@
   },
   "reviewed": {
    "scenarios": 7322,
-   "different": 706,
+   "different": 616,
    "by_cause": {
-    "missing pages in incident.io": 616,
-    "extra pages in incident.io": 64,
-    "paged in incident.io, not in Opsgenie": 26
+    "missing pages in incident.io": 616
    },
    "review_items": 12,
    "route_errors": 0

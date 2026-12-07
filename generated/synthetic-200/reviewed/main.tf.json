@@ -558,6 +558,12 @@
    "yusuf_brennan": {
     "email": "yusuf.brennan@example.com"
    }
+  },
+  "incident_rich_text": {
+   "opsgenie_forward": {
+    "feature_set": "rich",
+    "markdown": "{{payload.description}}"
+   }
   }
  },
  "resource": {
@@ -2876,7 +2882,13 @@
   "incident_alert_source": {
    "opsgenie_forward": {
     "name": "Alerts (parallel run)",
-    "source_type": "http"
+    "source_type": "http",
+    "title": {
+     "literal": "{{payload.message}}"
+    },
+    "description": {
+     "literal": "${data.incident_rich_text.opsgenie_forward.json}"
+    }
    }
   },
   "incident_alert_attribute": {
@@ -2900,7 +2912,7 @@
      "operation": [
       {
        "parse": {
-        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"platform\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"platform__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"platform__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"platform__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:billing\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"platform__billing_non_prod_3\";\n    if (true) return \"platform__default_4\";\n    return 'none';\n  }\n  if (t === \"payments\") {\n    if (true) return \"payments__default_0\";\n    return 'none';\n  }\n  if (t === \"web\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"web__default_1\";\n      return \"web__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"web__default_1\";\n    return 'none';\n  }\n  if (t === \"data\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"data__batch_jobs_0\";\n    if (true) return \"data__default_1\";\n    return 'none';\n  }\n  if (t === \"mobile\") {\n    if (true) return \"mobile__default_0\";\n    return 'none';\n  }\n  if (t === \"identity\") {\n    if (true) return \"identity__default_0\";\n    return 'none';\n  }\n  if (t === \"search\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"search__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"search__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"search__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:checkout\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"search__checkout_non_prod_3\";\n    if (true) return \"search__default_4\";\n    return 'none';\n  }\n  if (t === \"infra\") {\n    if (true) return \"infra__default_0\";\n    return 'none';\n  }\n  if (t === \"billing\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"billing__default_1\";\n      return \"billing__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"billing__default_1\";\n    return 'none';\n  }\n  if (t === \"growth\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^(?:^\\\\[batch\\\\].*)$\", \"i\").test(x))))) return \"growth__batch_jobs_0\";\n    if (true) return \"growth__default_1\";\n    return 'none';\n  }\n  if (t === \"ledger\") {\n    if (true) return \"ledger__default_0\";\n    return 'none';\n  }\n  if (t === \"risk\") {\n    if (true) return \"risk__default_0\";\n    return 'none';\n  }\n  if (t === \"messaging\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"messaging__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"messaging__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"messaging__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:billing\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"messaging__billing_non_prod_3\";\n    if (true) return \"messaging__default_4\";\n    return 'none';\n  }\n  if (t === \"storage\") {\n    if (true) return \"storage__default_0\";\n    return 'none';\n  }\n  if (t === \"network\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"network__default_1\";\n      return \"network__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"network__default_1\";\n    return 'none';\n  }\n  if (t === \"api\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"api__batch_jobs_0\";\n    if (true) return \"api__default_1\";\n    return 'none';\n  }\n  if (t === \"edge\") {\n    if (true) return \"edge__default_0\";\n    return 'none';\n  }\n  if (t === \"ml\") {\n    if (true) return \"ml__default_0\";\n    return 'none';\n  }\n  if (t === \"checkout\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"checkout__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"checkout__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"checkout__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:ledger\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"checkout__ledger_non_prod_3\";\n    if (true) return \"checkout__default_4\";\n    return 'none';\n  }\n  if (t === \"catalog\") {\n    if (true) return \"catalog__default_0\";\n    return 'none';\n  }\n  if (t === \"fraud\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"fraud__default_1\";\n      return \"fraud__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"fraud__default_1\";\n    return 'none';\n  }\n  if (t === \"notifications\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"notifications__batch_jobs_0\";\n    if (true) return \"notifications__default_1\";\n    return 'none';\n  }\n  if (t === \"reporting\") {\n    if (true) return \"reporting__default_0\";\n    return 'none';\n  }\n  if (t === \"devex\") {\n    if (true) return \"devex__default_0\";\n    return 'none';\n  }\n  if (t === \"security\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"security__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"security__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"security__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:ledger\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"security__ledger_non_prod_3\";\n    if (true) return \"security__default_4\";\n    return 'none';\n  }\n  if (t === \"ads\") {\n    if (true) return \"ads__default_0\";\n    return 'none';\n  }\n  if (t === \"maps\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"maps__default_1\";\n      return \"maps__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"maps__default_1\";\n    return 'none';\n  }\n  return 'none';\n})($)",
+        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"platform\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"platform__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^[dD][iI][sS][kK] FULL on [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"platform__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"platform__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:billing\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"platform__billing_non_prod_3\";\n    if (true) return \"platform__default_4\";\n    return 'none';\n  }\n  if (t === \"payments\") {\n    if (true) return \"payments__default_0\";\n    return 'none';\n  }\n  if (t === \"web\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"web__default_1\";\n      return \"web__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"web__default_1\";\n    return 'none';\n  }\n  if (t === \"data\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"data__batch_jobs_0\";\n    if (true) return \"data__default_1\";\n    return 'none';\n  }\n  if (t === \"mobile\") {\n    if (true) return \"mobile__default_0\";\n    return 'none';\n  }\n  if (t === \"identity\") {\n    if (true) return \"identity__default_0\";\n    return 'none';\n  }\n  if (t === \"search\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"search__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^[dD][iI][sS][kK] FULL on [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"search__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"search__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:checkout\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"search__checkout_non_prod_3\";\n    if (true) return \"search__default_4\";\n    return 'none';\n  }\n  if (t === \"infra\") {\n    if (true) return \"infra__default_0\";\n    return 'none';\n  }\n  if (t === \"billing\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"billing__default_1\";\n      return \"billing__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"billing__default_1\";\n    return 'none';\n  }\n  if (t === \"growth\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^(?:^\\\\[batch\\\\].*)$\", \"i\").test(x))))) return \"growth__batch_jobs_0\";\n    if (true) return \"growth__default_1\";\n    return 'none';\n  }\n  if (t === \"ledger\") {\n    if (true) return \"ledger__default_0\";\n    return 'none';\n  }\n  if (t === \"risk\") {\n    if (true) return \"risk__default_0\";\n    return 'none';\n  }\n  if (t === \"messaging\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"messaging__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^api-[A-Za-z]+ 5[0-9]{2}[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"messaging__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"messaging__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:billing\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"messaging__billing_non_prod_3\";\n    if (true) return \"messaging__default_4\";\n    return 'none';\n  }\n  if (t === \"storage\") {\n    if (true) return \"storage__default_0\";\n    return 'none';\n  }\n  if (t === \"network\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"network__default_1\";\n      return \"network__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"network__default_1\";\n    return 'none';\n  }\n  if (t === \"api\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^etl-[a-z]+$\", \"\").test(x))))) return \"api__batch_jobs_0\";\n    if (true) return \"api__default_1\";\n    return 'none';\n  }\n  if (t === \"edge\") {\n    if (true) return \"edge__default_0\";\n    return 'none';\n  }\n  if (t === \"ml\") {\n    if (true) return \"ml__default_0\";\n    return 'none';\n  }\n  if (t === \"checkout\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"checkout__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^db-\\\\d+(?![0-9A-Za-z_])[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"checkout__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"checkout__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:ledger\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"checkout__ledger_non_prod_3\";\n    if (true) return \"checkout__default_4\";\n    return 'none';\n  }\n  if (t === \"catalog\") {\n    if (true) return \"catalog__default_0\";\n    return 'none';\n  }\n  if (t === \"fraud\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"fraud__default_1\";\n      return \"fraud__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"fraud__default_1\";\n    return 'none';\n  }\n  if (t === \"notifications\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^\\\\[cron\\\\] [^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"notifications__batch_jobs_0\";\n    if (true) return \"notifications__default_1\";\n    return 'none';\n  }\n  if (t === \"reporting\") {\n    if (true) return \"reporting__default_0\";\n    return 'none';\n  }\n  if (t === \"devex\") {\n    if (true) return \"devex__default_0\";\n    return 'none';\n  }\n  if (t === \"security\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"security__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => new RegExp(\"^db-\\\\d+(?![0-9A-Za-z_])[^\\\\n\\\\r\\\\u0085\\\\u2028\\\\u2029]*$\", \"\").test(x))))) return \"security__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"security__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:ledger\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"security__ledger_non_prod_3\";\n    if (true) return \"security__default_4\";\n    return 'none';\n  }\n  if (t === \"ads\") {\n    if (true) return \"ads__default_0\";\n    return 'none';\n  }\n  if (t === \"maps\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"maps__default_1\";\n      return \"maps__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"maps__default_1\";\n    return 'none';\n  }\n  return 'none';\n})($)",
         "as": "String"
        }
       }
@@ -3083,8 +3095,7 @@
          "if": {
           "working_hours_active": "web_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -3097,9 +3108,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -3563,8 +3571,7 @@
          "if": {
           "working_hours_active": "billing_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -3577,9 +3584,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -4043,8 +4047,7 @@
          "if": {
           "working_hours_active": "network_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -4057,9 +4060,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -4523,8 +4523,7 @@
          "if": {
           "working_hours_active": "fraud_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -4537,9 +4536,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
@@ -5003,8 +4999,7 @@
          "if": {
           "working_hours_active": "maps_working_hours_0_hours"
          },
-         "then": "in_hours",
-         "else": "out_of_hours"
+         "then": "in_hours"
         }
        }
       ]
@@ -5017,9 +5012,6 @@
         }
        }
       ]
-     },
-     "out_of_hours": {
-      "nodes": []
      }
     },
     "working_hours": [
