@@ -225,7 +225,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    }
   }

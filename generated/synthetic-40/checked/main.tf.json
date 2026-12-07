@@ -999,7 +999,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "platform_urgent_2": {
@@ -1055,7 +1056,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "platform_default_4": {
@@ -1111,7 +1113,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "payments_default_0": {
@@ -1167,7 +1170,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "web_working_hours_0_else_none": {
@@ -1223,7 +1227,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "web_working_hours_0_else_web_default_1": {
@@ -1279,7 +1284,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "web_default_1": {
@@ -1335,7 +1341,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "data_batch_jobs_0": {
@@ -1391,7 +1398,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "data_default_1": {
@@ -1447,7 +1455,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "mobile_default_0": {
@@ -1503,7 +1512,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    }
   }

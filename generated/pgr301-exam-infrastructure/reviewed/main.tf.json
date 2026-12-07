@@ -187,7 +187,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    },
    "superadmins_default_implied_99": {
@@ -243,7 +244,8 @@
      ]
     },
     "incident_config": {
-     "enabled": false
+     "enabled": false,
+     "condition_groups": []
     }
    }
   }

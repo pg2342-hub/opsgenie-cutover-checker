@@ -456,7 +456,7 @@ class Port:
             "message_config": {"destinations": []},
             "escalation_config": {"auto_cancel_escalations": True,
                                   "escalation_targets": [{"escalation_paths": {"array_value": [{"literal": path}]}}]},
-            "incident_config": {"enabled": False},
+            "incident_config": {"enabled": False, "condition_groups": []},
         })
 
     def run(self) -> dict:
