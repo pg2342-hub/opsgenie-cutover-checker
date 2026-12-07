@@ -2,7 +2,7 @@
 
 Opsgenie stops working on April 5, 2027. Teams moving their on-call to incident.io can bring schedules and escalation policies over with the built-in importer, but routing rules, notification criteria and time restrictions do not come across, and those are where pages go missing.
 
-This tool ports a whole Opsgenie setup (schedules, rotations, escalations, team routing rules) to incident.io Terraform, then replays a week of alerts through both and diffs who gets paged, minute by minute. Anything it cannot port exactly becomes a review item. Claude drafts an answer for two kinds of review item, code checks each draft, and an engineer signs off before anything is applied.
+This tool ports a whole Opsgenie setup (schedules, rotations, escalations, team routing rules) to incident.io Terraform, then simulates a week of alerts against both setups and diffs who gets paged, minute by minute. Both sides are models written from each product's documentation; no live account is called. Anything it cannot port exactly becomes a review item. Claude drafts an answer for two kinds of review item, code checks each draft, and an engineer signs off before anything is applied.
 
 **Demo:** https://pranavgudise.dev/opsgenie-cutover-checker/
 
@@ -22,7 +22,7 @@ This tool ports a whole Opsgenie setup (schedules, rotations, escalations, team 
 - A one-to-one port changes who gets paged in 72% of scenarios in the 1,000 person org (25,655 of 35,398). The causes are overlapping rules paging twice, team participants dropped, and "next on-call" paging the current person.
 - On the two public configs that use features a naive port drops, an ended rotation and "next on-call", the naive port differs in 90 of 146 and 208 of 250 scenarios. The checker's port differs in none.
 - The checker's port leaves Java-only regexes and steps that page until an alert is closed to review. Claude drafted all 6 distinct items, 3 times each, for $0.23 on the Batches API. All 5 regex rewrites agreed with Java on every test string (53 to 75 strings each) in all 3 drafts. All 3 drafts picked the same option for the until-closed steps.
-- With the drafts applied, every remaining difference is a page after an acknowledgement from an until-closed step. The drafts move those to a workflow the team builds, so they stay open on the review sheet.
+- The "With reviewed drafts" column can be higher than the checker's port for the synthetic orgs: the drafts move until-closed steps out of the escalation path into a workflow the team builds, so until that workflow exists those pages count as missing. With the drafts applied, every remaining difference is a page after an acknowledgement from an until-closed step. The drafts move those to a workflow the team builds, so they stay open on the review sheet.
 
 
 ## How it works
