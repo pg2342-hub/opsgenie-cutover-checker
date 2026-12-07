@@ -1,0 +1,124 @@
+{
+ "by_org": {
+  "synthetic-1000": {
+   "if_not_closed:api-2-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:api-3-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:api-4-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:api-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-2-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-3-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-4-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-5-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-2-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-3-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-4-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-5-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:media-2-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:media-3-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:media-4-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:media-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:notifications-2-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:notifications-3-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:notifications-4-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:notifications-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   }
+  },
+  "synthetic-200": {
+   "if_not_closed:api-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:data-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:growth-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   },
+   "if_not_closed:notifications-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   }
+  },
+  "synthetic-40": {
+   "if_not_closed:data-escalation": {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+   }
+  }
+ },
+ "regex": {
+  "\\Aetl-[a-z]+\\z": {
+   "flags": "",
+   "pattern": "^etl-[a-z]+$"
+  }
+ }
+}

@@ -36,6 +36,23 @@
     "rotation 'Tier 1 Schedule Rotation' on 'Tier 1 schedule - Exam deliveries' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported",
     "rotation 'Supermen Schedule Rotation' on 'supermen_schedule_no_sleep' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported"
    ]
+  },
+  "reviewed": {
+   "alerts": 161,
+   "scenarios": 322,
+   "same": 322,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "examples_by_cause": {},
+   "route_errors": 0,
+   "label": "reviewed",
+   "review_items": 0,
+   "notes": [
+    "rotation 'Tier 1 Schedule Rotation' on 'Tier 1 schedule - Exam deliveries' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported",
+    "rotation 'Supermen Schedule Rotation' on 'supermen_schedule_no_sleep' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported"
+   ]
   }
  },
  "review": []

@@ -28,6 +28,17 @@
    },
    "review_items": 55,
    "route_errors": 0
+  },
+  "reviewed": {
+   "scenarios": 35398,
+   "different": 4301,
+   "by_cause": {
+    "missing pages in incident.io": 3476,
+    "extra pages in incident.io": 597,
+    "paged in incident.io, not in Opsgenie": 228
+   },
+   "review_items": 55,
+   "route_errors": 0
   }
  },
  "synthetic-200": {
@@ -56,6 +67,17 @@
     "missing pages in incident.io": 308,
     "extra pages in incident.io": 192,
     "paged in incident.io, not in Opsgenie": 78
+   },
+   "review_items": 12,
+   "route_errors": 0
+  },
+  "reviewed": {
+   "scenarios": 7322,
+   "different": 706,
+   "by_cause": {
+    "missing pages in incident.io": 616,
+    "extra pages in incident.io": 64,
+    "paged in incident.io, not in Opsgenie": 26
    },
    "review_items": 12,
    "route_errors": 0
@@ -90,6 +112,15 @@
    },
    "review_items": 3,
    "route_errors": 0
+  },
+  "reviewed": {
+   "scenarios": 1316,
+   "different": 152,
+   "by_cause": {
+    "missing pages in incident.io": 152
+   },
+   "review_items": 3,
+   "route_errors": 0
   }
  },
  "cloudposse-example": {
@@ -111,6 +142,13 @@
    "by_cause": {},
    "review_items": 0,
    "route_errors": 0
+  },
+  "reviewed": {
+   "scenarios": 256,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
   }
  },
  "dominigeiger-infra": {
@@ -127,6 +165,13 @@
    "route_errors": 0
   },
   "checked": {
+   "scenarios": 394,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "reviewed": {
    "scenarios": 394,
    "different": 0,
    "by_cause": {},
@@ -155,6 +200,13 @@
    "by_cause": {},
    "review_items": 0,
    "route_errors": 0
+  },
+  "reviewed": {
+   "scenarios": 146,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
   }
  },
  "pgr301-exam-infrastructure": {
@@ -171,6 +223,13 @@
    "route_errors": 0
   },
   "checked": {
+   "scenarios": 322,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "reviewed": {
    "scenarios": 322,
    "different": 0,
    "by_cause": {},
@@ -195,6 +254,13 @@
    "route_errors": 0
   },
   "checked": {
+   "scenarios": 250,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "reviewed": {
    "scenarios": 250,
    "different": 0,
    "by_cause": {},

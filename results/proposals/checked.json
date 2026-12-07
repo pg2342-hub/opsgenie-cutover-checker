@@ -1,0 +1,341 @@
+[
+ {
+  "key": "if_not_closed:78dfcb4c98",
+  "kind": "if_not_closed",
+  "used_in": [
+   "synthetic-1000:data-escalation",
+   "synthetic-1000:growth-escalation",
+   "synthetic-1000:api-escalation",
+   "synthetic-1000:notifications-escalation",
+   "synthetic-1000:media-escalation",
+   "synthetic-1000:data-2-escalation",
+   "synthetic-1000:growth-2-escalation",
+   "synthetic-1000:api-2-escalation",
+   "synthetic-1000:notifications-2-escalation",
+   "synthetic-1000:media-2-escalation",
+   "synthetic-1000:data-3-escalation",
+   "synthetic-1000:growth-3-escalation",
+   "synthetic-1000:api-3-escalation",
+   "synthetic-1000:notifications-3-escalation",
+   "synthetic-1000:media-3-escalation",
+   "synthetic-1000:data-4-escalation",
+   "synthetic-1000:growth-4-escalation",
+   "synthetic-1000:api-4-escalation",
+   "synthetic-1000:notifications-4-escalation",
+   "synthetic-1000:media-4-escalation",
+   "synthetic-1000:data-5-escalation",
+   "synthetic-1000:growth-5-escalation",
+   "synthetic-200:data-escalation",
+   "synthetic-200:growth-escalation",
+   "synthetic-200:api-escalation",
+   "synthetic-200:notifications-escalation",
+   "synthetic-40:data-escalation"
+  ],
+  "steps": [
+   {
+    "condition": "if-not-acked",
+    "notify_type": "default",
+    "delay": 0,
+    "recipient": "schedule 1"
+   },
+   {
+    "condition": "if-not-acked",
+    "notify_type": "next",
+    "delay": 5,
+    "recipient": "schedule 1"
+   },
+   {
+    "condition": "if-not-closed",
+    "notify_type": "default",
+    "delay": 30,
+    "recipient": "user 2"
+   }
+  ],
+  "runs": [
+   {
+    "option": "separate_path_after_ack",
+    "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour.",
+    "reviewer_note": "Applies to 27 escalations; the checker will not write the workflow, so someone must build it. Confirm with the team: (1) that user 2 is meant to be paged at 30 minutes even after an acknowledgement, for example as a manager or owner check that the alert gets closed, and that this is still wanted; (2) what counts as 'still open' in incident.io, i.e. which alert or incident status matches Opsgenie 'closed', so the workflow does not fire on alerts that are already resolved; (3) that the 30-minute timer starts at alert creation, not at escalation start or at acknowledgement; (4) that user 2 is still paged at 30 minutes when nobody acknowledges, since the escalation path will end after the two schedule levels and the workflow must cover this case too; (5) whether one shared workflow is acceptable for all 27 escalations or each needs its own scope. I did not check how the two schedule levels (default, then 'next' on-call at 5 minutes) map to incident.io; verify them separately."
+   },
+   {
+    "option": "separate_path_after_ack",
+    "reason": "Today user 2 is paged at 30 minutes whenever the alert is still open, whether or not it was acknowledged. A separate workflow that pages user 2 at 30 minutes after creation if the alert is still open reproduces that exactly. Porting it as a normal level would silently stop that page whenever someone acknowledges.",
+    "reviewer_note": "This choice needs a hand-built workflow; the checker will not write it. Confirm these points with the team before signing off. (1) The same step appears in 27 escalations. Decide whether one shared workflow covers them all or each needs its own, and make sure every one is covered. (2) The workflow must time from alert creation, not from acknowledgement, and fire only if the alert is not yet closed or resolved. It must also fire when nobody has acknowledged, because Opsgenie's if-not-closed step fires in both cases. (3) The escalation path should keep only the two schedule 1 levels at 0 and 5 minutes. Check that 'next' (the next on-call of schedule 1) maps correctly, since this note does not verify that. (4) Confirm that user 2, an individual rather than a schedule, is still the right person to page and is reachable in incident.io. (5) Agree what counts as 'closed' in incident.io (resolved, or also declined or merged) so user 2 is not paged for alerts the team considers done. If the team decides user 2 no longer needs the post-acknowledgement page, treat_as_not_acked is simpler, but that should be their explicit decision."
+   },
+   {
+    "option": "separate_path_after_ack",
+    "reason": "Today user 2 is paged at 30 minutes whenever the alert is still open, whether or not it has been acknowledged. A separate workflow that checks whether the alert is still open at 30 minutes keeps that behaviour, while porting it as a normal level would silently stop paging user 2 after any acknowledgement.",
+    "reviewer_note": "This affects 27 escalations with the same shape. The checker will port steps 1\u20132 (schedule 1 at 0 min, then the next on-call of schedule 1 at 5 min, both stopping on acknowledgement). It will not write the workflow for step 3, so someone must build and test it. That workflow should page user 2 at 30 minutes after the alert was created (not after the incident was declared) if the alert is still open, regardless of acknowledgement. Please confirm with the team: (1) that user 2 still wants this 30-minute page on acknowledged-but-open alerts, and that it is not noise they would rather drop. If it is noise, treat_as_not_acked is simpler. (2) Which incident.io state counts as 'closed' for this check (alert resolved vs incident closed or resolved), so the workflow does not page after work is effectively done. (3) That user 2 should still be paged once at 30 minutes when nobody has acknowledged, which is what the workflow would do. (4) That the 'next' notify type on step 2 maps to the intended incident.io schedule behaviour, such as the next person in the rotation. Until the workflow exists and is verified, these 27 escalations lose the 30-minute page to user 2."
+   }
+  ],
+  "agree": true,
+  "ship": {
+   "option": "separate_path_after_ack",
+   "reason": "The 30-minute step pages user 2 whenever the alert is still open, acknowledged or not. Porting it as a normal level would silently stop that page after any acknowledgement, while a separate workflow keyed on the alert still being open at 30 minutes keeps today's behaviour."
+  }
+ },
+ {
+  "key": "java_regex:0fb9cb47f2",
+  "kind": "java_regex",
+  "pattern": "(?i)disk (?-i)FULL on .*",
+  "used_in": [
+   "synthetic-1000:search/database",
+   "synthetic-1000:messaging/database",
+   "synthetic-1000:platform-2/database",
+   "synthetic-1000:search-2/database",
+   "synthetic-1000:messaging-2/database",
+   "synthetic-1000:checkout-2/database",
+   "synthetic-1000:platform-3/database",
+   "synthetic-1000:search-3/database",
+   "synthetic-1000:checkout-3/database",
+   "synthetic-1000:messaging-4/database",
+   "synthetic-1000:platform-5/database",
+   "synthetic-200:platform/database",
+   "synthetic-200:search/database",
+   "synthetic-40:platform/database"
+  ],
+  "strings_checked": 58,
+  "java_true": 14,
+  "runs": [
+   {
+    "js_pattern": "^[dD][iI][sS][kK] FULL on [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "disk FULL on host1\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "Only \"disk\" is case-insensitive in Java (ASCII-only, since UNICODE_CASE is not set), so it is spelled out as explicit [dD][iI][sS][kK] classes and \"FULL on \" stays case-sensitive with no i flag. Java's .* stops at \\n, \\r, \\u0085, \\u2028 and \\u2029, but JavaScript's dot does match \\u0085, so the tail uses an explicit negated class and is anchored with ^...$ to give the same whole-string match as String.matches."
+   },
+   {
+    "js_pattern": "^[dD][iI][sS][kK] FULL on [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "disk FULL on host1\r"
+    ],
+    "test_labels_wrong": [
+     "disk FULL on host1\r",
+     "disK FULL on host1"
+    ],
+    "ok": false,
+    "reason": "Java's (?i) applies only to \"disk \" and is ASCII-only, while (?-i) makes \"FULL on \" case-sensitive. JavaScript cannot switch flags mid-pattern, and its i flag (especially with u) can fold \u017f and the Kelvin sign, so \"disk\" uses explicit [xX] character classes instead. Java's . excludes \\n, \\r, \\u0085, \\u2028 and \\u2029, so .* becomes a negated class over exactly those characters, and ^...$ with no flags reproduces String.matches' whole-string match."
+   },
+   {
+    "js_pattern": "^[dD][iI][sS][kK] FULL on [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "disk FULL on host1\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "Only 'disk' is case-insensitive in Java, so it becomes explicit ASCII letter classes. ' FULL on ' stays case-sensitive, and the pattern is anchored with ^...$ to mimic String.matches. Java's '.' rejects \\n, \\r, \\u0085, \\u2028 and \\u2029, so '.*' becomes a negated class; JavaScript's '.' would wrongly accept \\u0085. Note: Java's (?i) without UNICODE_CASE folds ASCII only, so I assumed the Kelvin sign (U+212A) does not match 'k'. The explicit classes also reject it, but this edge case should be confirmed."
+   }
+  ],
+  "verified": false,
+  "ship": null
+ },
+ {
+  "key": "java_regex:2f89abcc9a",
+  "kind": "java_regex",
+  "pattern": "^db-\\d++\\b.*",
+  "used_in": [
+   "synthetic-1000:checkout/database",
+   "synthetic-1000:security/database",
+   "synthetic-1000:checkout-4/database",
+   "synthetic-1000:security-4/database",
+   "synthetic-200:checkout/database",
+   "synthetic-200:security/database"
+  ],
+  "strings_checked": 60,
+  "java_true": 11,
+  "runs": [
+   {
+    "js_pattern": "^db-\\d+(?![0-9A-Za-z_])[^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "db-1\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "Under String.matches, the possessive \\d++ followed by \\b means 'all digits, then end of string or a non-word character', and Java's '.' rejects \\n, \\r, \\u0085, \\u2028 and \\u2029, so the JS version anchors with ^\u2026$ and spells out both the boundary and the line-terminator set (JS '.' would accept \\u0085). Unsure: before JDK 19, Java's \\b treated non-ASCII letters as word characters, so on an old runtime a string like 'db-1\u00e9' would not match while this rewrite matches it; please confirm Opsgenie's behaviour if such messages are possible."
+   },
+   {
+    "js_pattern": "^db-\\d+\\b[^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "db-1\r"
+    ],
+    "test_labels_wrong": [
+     "db-1\r"
+    ],
+    "ok": false,
+    "reason": "The possessive \\d++ can become \\d+ because \\b would fail at any backtrack point between two digits. The $ anchor gives the whole-string match that Java's String.matches requires. The negated class reproduces Java's '.', which excludes \\n, \\r, \\u0085, \\u2028 and \\u2029; JavaScript's '.' would wrongly match \\u0085. The match stays case-sensitive as in Java. Uncertainty: Java releases before JDK 19 treat Unicode letters as word characters for \\b, so on an older runtime 'db-12\u00e9' would not match in Java but would match here. Please confirm this edge case is acceptable."
+   },
+   {
+    "js_pattern": "^db-\\d+\\b[^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "db-1\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "The possessive \\d++ behaves like \\d+ here because giving back a digit would put \\b between two digits, so it can never help. Java's whole-string match is reproduced with ^\u2026$, and .* becomes a class excluding Java's line terminators (including \\u0085, which a JS dot would accept). Caveat: on Java versions before 19, \\b treats non-ASCII letters as word characters, so a message like 'db-12\u00e9' would fail in Java but pass in JS; please confirm Opsgenie's Java version if such messages are possible."
+   }
+  ],
+  "verified": false,
+  "ship": null
+ },
+ {
+  "key": "java_regex:5071e8f45b",
+  "kind": "java_regex",
+  "pattern": "^api-\\p{Alpha}+ 5\\d\\d.*",
+  "used_in": [
+   "synthetic-1000:messaging-3/database",
+   "synthetic-1000:platform-4/database",
+   "synthetic-1000:messaging-5/database",
+   "synthetic-200:messaging/database"
+  ],
+  "strings_checked": 71,
+  "java_true": 16,
+  "runs": [
+   {
+    "js_pattern": "^api-[A-Za-z]+ 5[0-9]{2}[^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "api-users 500\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "Java's \\p{Alpha} and \\d are ASCII-only by default, so they become [A-Za-z] and [0-9]. Java's '.' rejects \\n, \\r, \\u0085, \\u2028 and \\u2029, but JavaScript's '.' accepts \\u0085, so '.*' becomes an explicit negated class. String.matches needs the whole string to match, so the pattern is anchored with ^...$ and uses no flags, which keeps it case-sensitive."
+   },
+   {
+    "js_pattern": "^api-[A-Za-z]+ 5[0-9][0-9][^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "api-users 500\r"
+    ],
+    "test_labels_wrong": [
+     "api-users 500\r"
+    ],
+    "ok": false,
+    "reason": "Java's \\p{Alpha} and \\d are ASCII-only by default, so they become [A-Za-z] and [0-9]. The pattern is anchored with ^...$ and no flags to mimic String.matches, and the trailing .* becomes a class excluding \\n, \\r, \\u0085, \\u2028 and \\u2029, because Java's dot also rejects NEL (U+0085) while JavaScript's dot accepts it."
+   },
+   {
+    "js_pattern": "^api-[A-Za-z]+ 5[0-9]{2}[^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "api-users 500\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "Java's \\p{Alpha} and \\d are ASCII-only by default, so they become [A-Za-z] and [0-9]. Java's '.' also refuses \\u0085 (NEL), so '.*' is spelled out as a class excluding \\n, \\r, \\u0085, \\u2028 and \\u2029. The trailing '$' without the 'm' flag stands in for String.matches' whole-string requirement, and matching is case-sensitive as in Java."
+   }
+  ],
+  "verified": false,
+  "ship": null
+ },
+ {
+  "key": "java_regex:fb98b79150",
+  "kind": "java_regex",
+  "pattern": "\\Q[cron]\\E .*",
+  "used_in": [
+   "synthetic-1000:growth/batch jobs",
+   "synthetic-1000:api/batch jobs",
+   "synthetic-1000:media/batch jobs",
+   "synthetic-1000:data-2/batch jobs",
+   "synthetic-1000:growth-2/batch jobs",
+   "synthetic-1000:api-2/batch jobs",
+   "synthetic-1000:media-2/batch jobs",
+   "synthetic-1000:growth-3/batch jobs",
+   "synthetic-1000:data-4/batch jobs",
+   "synthetic-200:notifications/batch jobs"
+  ],
+  "strings_checked": 61,
+  "java_true": 8,
+  "runs": [
+   {
+    "js_pattern": "^\\[cron\\] [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "[cron] job\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "\\Q[cron]\\E is the literal text \"[cron]\", so the rewrite escapes the brackets and adds ^...$ anchors to copy String.matches. Java's '.' also refuses \\u0085 (NEL), but JavaScript's '.' accepts it, so '.*' is replaced with an explicit class that excludes \\n, \\r, \\u0085, \\u2028 and \\u2029. The match stays case-sensitive, as in Java."
+   },
+   {
+    "js_pattern": "^\\[cron\\] [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "[cron] job\r"
+    ],
+    "test_labels_wrong": [
+     "[cron] job\r"
+    ],
+    "ok": false,
+    "reason": "The Java pattern requires the whole message to be the literal text \"[cron]\", a space, and then any characters except line terminators. In the JavaScript version, ^ and $ (with no flags) anchor the match to the whole string, and \\[ \\] escape the brackets that \\Q...\\E quoted. An explicit character class replaces the dot, because Java's dot also rejects \\u0085 and JavaScript's does not."
+   },
+   {
+    "js_pattern": "^\\[cron\\] [^\\n\\r\\u0085\\u2028\\u2029]*$",
+    "flags": "",
+    "disagrees_with_java_on": [
+     "[cron] job\r"
+    ],
+    "test_labels_wrong": [],
+    "ok": false,
+    "reason": "\\Q[cron]\\E is a quoted literal, so the pattern is the exact prefix \"[cron] \" followed by any run of characters other than line terminators, anchored to the whole string and case-sensitive. Java's dot also excludes \\u0085, which JavaScript's dot allows, so the rewrite uses an explicit character class instead of a dot."
+   }
+  ],
+  "verified": false,
+  "ship": null
+ },
+ {
+  "key": "java_regex:fcf51f0afc",
+  "kind": "java_regex",
+  "pattern": "\\Aetl-[a-z]+\\z",
+  "used_in": [
+   "synthetic-1000:data/batch jobs",
+   "synthetic-1000:data-3/batch jobs",
+   "synthetic-1000:growth-4/batch jobs",
+   "synthetic-1000:api-4/batch jobs",
+   "synthetic-1000:notifications-4/batch jobs",
+   "synthetic-1000:data-5/batch jobs",
+   "synthetic-200:data/batch jobs",
+   "synthetic-200:api/batch jobs",
+   "synthetic-40:data/batch jobs"
+  ],
+  "strings_checked": 49,
+  "java_true": 4,
+  "runs": [
+   {
+    "js_pattern": "^etl-[a-z]+$",
+    "flags": "",
+    "disagrees_with_java_on": [],
+    "test_labels_wrong": [],
+    "ok": true,
+    "reason": "Java's \\A and \\z become ^ and $. Without the m flag, ^ and $ in JavaScript match only at the very start and end of the input, and $ does not accept a trailing newline, so they behave like \\A and \\z. No flags are used, so the match stays case-sensitive and [a-z] covers only ASCII lowercase letters, as it does in Java."
+   },
+   {
+    "js_pattern": "^etl-[a-z]+$",
+    "flags": "",
+    "disagrees_with_java_on": [],
+    "test_labels_wrong": [],
+    "ok": true,
+    "reason": "Java's \\A and \\z anchor to the absolute start and end of the input, together with String.matches requiring a whole-string match. In JavaScript, ^ and $ without the m flag do the same, and $ does not allow a trailing newline. The pattern stays case-sensitive and ASCII-only with no flags, matching Java's default [a-z]."
+   },
+   {
+    "js_pattern": "^etl-[a-z]+$",
+    "flags": "",
+    "disagrees_with_java_on": [],
+    "test_labels_wrong": [],
+    "ok": true,
+    "reason": "Java's \\A and \\z become ^ and $; with no 'm' flag, JavaScript's $ matches only at the very end of the input, like \\z, so a trailing newline still fails and test() is forced to a whole-string match just like String.matches. No flags are used because the Java pattern is case-sensitive and [a-z] covers only ASCII lowercase letters in both engines."
+   }
+  ],
+  "verified": true,
+  "ship": {
+   "pattern": "^etl-[a-z]+$",
+   "flags": ""
+  }
+ }
+]

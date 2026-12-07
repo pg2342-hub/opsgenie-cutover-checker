@@ -1027,6 +1027,22 @@
    "notes": [
     "rotation 'Exam Schedule' on 'Exam Schedule' ended 2020-06-20T17:30:00Z; Opsgenie pages nobody from it, so it is not ported"
    ]
+  },
+  "reviewed": {
+   "alerts": 73,
+   "scenarios": 146,
+   "same": 146,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "examples_by_cause": {},
+   "route_errors": 0,
+   "label": "reviewed",
+   "review_items": 0,
+   "notes": [
+    "rotation 'Exam Schedule' on 'Exam Schedule' ended 2020-06-20T17:30:00Z; Opsgenie pages nobody from it, so it is not ported"
+   ]
   }
  },
  "review": []

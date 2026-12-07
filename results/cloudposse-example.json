@@ -33,6 +33,20 @@
    "label": "checked",
    "review_items": 0,
    "notes": []
+  },
+  "reviewed": {
+   "alerts": 128,
+   "scenarios": 256,
+   "same": 256,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "examples_by_cause": {},
+   "route_errors": 0,
+   "label": "reviewed",
+   "review_items": 0,
+   "notes": []
   }
  },
  "review": []

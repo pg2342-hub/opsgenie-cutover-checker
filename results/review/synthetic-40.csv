@@ -1,4 +1,4 @@
 id,kind,where,what,draft,check,signed_off_by
-java_regex:platform/database,java_regex,platform/database,"This Java regex uses syntax JavaScript does not have, so code does not translate it.",,no draft,
-java_regex:data/batch jobs,java_regex,data/batch jobs,"This Java regex uses syntax JavaScript does not have, so code does not translate it.",,no draft,
-if_not_closed:data-escalation,if_not_closed,data-escalation,An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.,,no draft,
+java_regex:platform/database,java_regex,platform/database,"This Java regex uses syntax JavaScript does not have, so code does not translate it.",,failed code check,
+java_regex:data/batch jobs,java_regex,data/batch jobs,"This Java regex uses syntax JavaScript does not have, so code does not translate it.","{""pattern"": ""^etl-[a-z]+$"", ""flags"": """"}",passed code check,
+if_not_closed:data-escalation,if_not_closed,data-escalation,An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.,separate_path_after_ack,drafts agree,

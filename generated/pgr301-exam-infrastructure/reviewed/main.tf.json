@@ -1,0 +1,239 @@
+{
+ "terraform": {
+  "required_providers": {
+   "incident": {
+    "source": "incident-io/incident",
+    "version": "~> 7.0"
+   }
+  }
+ },
+ "data": {
+  "incident_user": {}
+ },
+ "resource": {
+  "incident_schedule": {
+   "tier_1_schedule_exam_deliveries": {
+    "name": "Tier 1 schedule - Exam deliveries",
+    "timezone": "Europe/Oslo"
+   },
+   "supermen_schedule_no_sleep": {
+    "name": "supermen_schedule_no_sleep",
+    "timezone": "Europe/Oslo"
+   }
+  },
+  "incident_alert_source": {
+   "opsgenie_forward": {
+    "name": "Alerts (parallel run)",
+    "source_type": "http"
+   }
+  },
+  "incident_alert_attribute": {
+   "opsgenie_route": {
+    "name": "Opsgenie route",
+    "type": "String",
+    "array": false
+   },
+   "opsgenie_team": {
+    "name": "Opsgenie team",
+    "type": "String",
+    "array": false
+   }
+  },
+  "incident_alert_source_attribute": {
+   "opsgenie_route": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_route.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"Tier 1\") {\n    if (true) return \"tier_1__default_implied_99\";\n    return 'none';\n  }\n  if (t === \"Superadmins\") {\n    if (true) return \"superadmins__default_implied_99\";\n    return 'none';\n  }\n  return 'none';\n})($)",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   },
+   "opsgenie_team": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_team.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "$.team",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "incident_escalation_path": {
+   "tier_1_schedule_exam_deliveries_on_call": {
+    "name": "Tier 1 schedule - Exam deliveries (on-call)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.tier_1_schedule_exam_deliveries.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       }
+      ]
+     }
+    }
+   },
+   "supermen_schedule_no_sleep_on_call": {
+    "name": "supermen_schedule_no_sleep (on-call)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.supermen_schedule_no_sleep.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "incident_alert_route": {
+   "tier_1_default_implied_99": {
+    "name": "tier_1__default_implied_99",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "tier_1__default_implied_99"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.tier_1_schedule_exam_deliveries_on_call.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "superadmins_default_implied_99": {
+    "name": "superadmins__default_implied_99",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "superadmins__default_implied_99"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.supermen_schedule_no_sleep_on_call.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   }
+  }
+ }
+}

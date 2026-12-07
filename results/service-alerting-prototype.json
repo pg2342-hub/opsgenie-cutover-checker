@@ -1430,6 +1430,20 @@
    "label": "checked",
    "review_items": 0,
    "notes": []
+  },
+  "reviewed": {
+   "alerts": 125,
+   "scenarios": 250,
+   "same": 250,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "examples_by_cause": {},
+   "route_errors": 0,
+   "label": "reviewed",
+   "review_items": 0,
+   "notes": []
   }
  },
  "review": []

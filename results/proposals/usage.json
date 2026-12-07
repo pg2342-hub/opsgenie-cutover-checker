@@ -1,0 +1,13 @@
+{
+ "input": 3798,
+ "cache_read": 14626,
+ "cache_write": 1769,
+ "output": 21113,
+ "errored": 0,
+ "usd": 0.2261,
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "runs_per_item": 3,
+ "items": 6,
+ "requests": 18
+}
