@@ -1,0 +1,4179 @@
+{
+ "org": "synthetic-1000",
+ "synthetic": true,
+ "people": 1000,
+ "teams": 136,
+ "schedules": 158,
+ "routing_rules": 272,
+ "variants": {
+  "naive": {
+   "alerts": 17699,
+   "scenarios": 35398,
+   "same": 9743,
+   "different": 25655,
+   "by_cause": {
+    "different people paged": 4081,
+    "missing pages in incident.io": 2475,
+    "extra pages in incident.io": 7077,
+    "paged in incident.io, not in Opsgenie": 7658,
+    "someone paged twice": 4364
+   },
+   "by_team": {
+    "api": 270,
+    "api-2": 277,
+    "api-3": 270,
+    "api-4": 277,
+    "billing": 128,
+    "billing-2": 164,
+    "billing-3": 128,
+    "billing-4": 164,
+    "billing-5": 128,
+    "checkout": 620,
+    "checkout-2": 620,
+    "checkout-3": 620,
+    "checkout-4": 620,
+    "data": 270,
+    "data-2": 277,
+    "data-3": 270,
+    "data-4": 277,
+    "data-5": 270,
+    "devex": 91,
+    "devex-2": 91,
+    "devex-3": 91,
+    "devex-4": 91,
+    "fraud": 128,
+    "fraud-2": 164,
+    "fraud-3": 128,
+    "fraud-4": 164,
+    "growth": 277,
+    "growth-2": 270,
+    "growth-3": 277,
+    "growth-4": 270,
+    "growth-5": 277,
+    "identity": 91,
+    "identity-2": 91,
+    "identity-3": 91,
+    "identity-4": 91,
+    "identity-5": 91,
+    "maps": 164,
+    "maps-2": 128,
+    "maps-3": 164,
+    "maps-4": 128,
+    "media": 270,
+    "media-2": 277,
+    "media-3": 270,
+    "media-4": 277,
+    "messaging": 620,
+    "messaging-2": 620,
+    "messaging-3": 620,
+    "messaging-4": 620,
+    "messaging-5": 620,
+    "ml": 91,
+    "ml-2": 91,
+    "ml-3": 91,
+    "ml-4": 91,
+    "network": 164,
+    "network-2": 128,
+    "network-3": 164,
+    "network-4": 128,
+    "network-5": 164,
+    "notifications": 277,
+    "notifications-2": 270,
+    "notifications-3": 277,
+    "notifications-4": 270,
+    "platform": 620,
+    "platform-2": 620,
+    "platform-3": 620,
+    "platform-4": 620,
+    "platform-5": 620,
+    "risk": 91,
+    "risk-2": 91,
+    "risk-3": 91,
+    "risk-4": 91,
+    "risk-5": 91,
+    "search": 620,
+    "search-2": 620,
+    "search-3": 620,
+    "search-4": 620,
+    "search-5": 620,
+    "security": 620,
+    "security-2": 620,
+    "security-3": 620,
+    "security-4": 620,
+    "support": 91,
+    "support-2": 91,
+    "support-3": 91,
+    "support-4": 91,
+    "web": 164,
+    "web-2": 128,
+    "web-3": 164,
+    "web-4": 128,
+    "web-5": 164
+   },
+   "examples": [
+    {
+     "team": "api",
+     "at": "2027-02-01T00:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T00:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T04:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T04:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T06:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T18:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T18:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T06:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",api__default_1,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    }
+   ],
+   "route_errors": 0,
+   "label": "naive",
+   "review_items": 0,
+   "notes": []
+  },
+  "checked": {
+   "alerts": 17699,
+   "scenarios": 35398,
+   "same": 32297,
+   "different": 3101,
+   "by_cause": {
+    "missing pages in incident.io": 1738,
+    "extra pages in incident.io": 1007,
+    "paged in incident.io, not in Opsgenie": 356
+   },
+   "by_team": {
+    "api": 168,
+    "api-2": 172,
+    "api-3": 79,
+    "api-4": 172,
+    "data": 168,
+    "data-2": 172,
+    "data-3": 168,
+    "data-4": 172,
+    "data-5": 168,
+    "growth": 172,
+    "growth-2": 168,
+    "growth-3": 172,
+    "growth-4": 168,
+    "growth-5": 79,
+    "media": 168,
+    "media-2": 172,
+    "media-3": 79,
+    "media-4": 79,
+    "notifications": 79,
+    "notifications-2": 79,
+    "notifications-3": 79,
+    "notifications-4": 168
+   },
+   "examples": [
+    {
+     "team": "api",
+     "at": "2027-02-01T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T04:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T05:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T13:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-01T18:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T13:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T13:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-02T18:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "isla.yilmaz@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "bea.nakamura@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T13:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T13:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-03T18:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T00:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "ava.brennan@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T01:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T01:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T12:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "isla.yilmaz@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "api",
+     "at": "2027-02-04T12:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "api",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": "api__default_1",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ],
+      [
+       30,
+       "maya.zhang@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "bea.nakamura@example.com"
+      ],
+      [
+       5,
+       "bea.varga@example.com"
+      ],
+      [
+       5,
+       "dina.fischer@example.com"
+      ],
+      [
+       5,
+       "gia.mehta@example.com"
+      ],
+      [
+       5,
+       "wren.costa@example.com"
+      ]
+     ]
+    }
+   ],
+   "route_errors": 0,
+   "label": "checked",
+   "review_items": 55,
+   "notes": []
+  }
+ },
+ "review": [
+  {
+   "id": "java_regex:data/batch jobs",
+   "kind": "java_regex",
+   "where": "data/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:search/database",
+   "kind": "java_regex",
+   "where": "search/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:growth/batch jobs",
+   "kind": "java_regex",
+   "where": "growth/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:messaging/database",
+   "kind": "java_regex",
+   "where": "messaging/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:api/batch jobs",
+   "kind": "java_regex",
+   "where": "api/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:checkout/database",
+   "kind": "java_regex",
+   "where": "checkout/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:security/database",
+   "kind": "java_regex",
+   "where": "security/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:media/batch jobs",
+   "kind": "java_regex",
+   "where": "media/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:platform-2/database",
+   "kind": "java_regex",
+   "where": "platform-2/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:data-2/batch jobs",
+   "kind": "java_regex",
+   "where": "data-2/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:search-2/database",
+   "kind": "java_regex",
+   "where": "search-2/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:growth-2/batch jobs",
+   "kind": "java_regex",
+   "where": "growth-2/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:messaging-2/database",
+   "kind": "java_regex",
+   "where": "messaging-2/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:api-2/batch jobs",
+   "kind": "java_regex",
+   "where": "api-2/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:checkout-2/database",
+   "kind": "java_regex",
+   "where": "checkout-2/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:media-2/batch jobs",
+   "kind": "java_regex",
+   "where": "media-2/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:platform-3/database",
+   "kind": "java_regex",
+   "where": "platform-3/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:data-3/batch jobs",
+   "kind": "java_regex",
+   "where": "data-3/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:search-3/database",
+   "kind": "java_regex",
+   "where": "search-3/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:growth-3/batch jobs",
+   "kind": "java_regex",
+   "where": "growth-3/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:messaging-3/database",
+   "kind": "java_regex",
+   "where": "messaging-3/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:checkout-3/database",
+   "kind": "java_regex",
+   "where": "checkout-3/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:platform-4/database",
+   "kind": "java_regex",
+   "where": "platform-4/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:data-4/batch jobs",
+   "kind": "java_regex",
+   "where": "data-4/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:growth-4/batch jobs",
+   "kind": "java_regex",
+   "where": "growth-4/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:messaging-4/database",
+   "kind": "java_regex",
+   "where": "messaging-4/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:api-4/batch jobs",
+   "kind": "java_regex",
+   "where": "api-4/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:checkout-4/database",
+   "kind": "java_regex",
+   "where": "checkout-4/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:notifications-4/batch jobs",
+   "kind": "java_regex",
+   "where": "notifications-4/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:security-4/database",
+   "kind": "java_regex",
+   "where": "security-4/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:platform-5/database",
+   "kind": "java_regex",
+   "where": "platform-5/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:data-5/batch jobs",
+   "kind": "java_regex",
+   "where": "data-5/batch jobs",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "java_regex:messaging-5/database",
+   "kind": "java_regex",
+   "where": "messaging-5/database",
+   "what": "This Java regex uses syntax JavaScript does not have, so code does not translate it.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:data-escalation",
+   "kind": "if_not_closed",
+   "where": "data-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:growth-escalation",
+   "kind": "if_not_closed",
+   "where": "growth-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:api-escalation",
+   "kind": "if_not_closed",
+   "where": "api-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:notifications-escalation",
+   "kind": "if_not_closed",
+   "where": "notifications-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:media-escalation",
+   "kind": "if_not_closed",
+   "where": "media-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:data-2-escalation",
+   "kind": "if_not_closed",
+   "where": "data-2-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:growth-2-escalation",
+   "kind": "if_not_closed",
+   "where": "growth-2-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:api-2-escalation",
+   "kind": "if_not_closed",
+   "where": "api-2-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:notifications-2-escalation",
+   "kind": "if_not_closed",
+   "where": "notifications-2-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:media-2-escalation",
+   "kind": "if_not_closed",
+   "where": "media-2-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:data-3-escalation",
+   "kind": "if_not_closed",
+   "where": "data-3-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:growth-3-escalation",
+   "kind": "if_not_closed",
+   "where": "growth-3-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:api-3-escalation",
+   "kind": "if_not_closed",
+   "where": "api-3-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:notifications-3-escalation",
+   "kind": "if_not_closed",
+   "where": "notifications-3-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:media-3-escalation",
+   "kind": "if_not_closed",
+   "where": "media-3-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:data-4-escalation",
+   "kind": "if_not_closed",
+   "where": "data-4-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:growth-4-escalation",
+   "kind": "if_not_closed",
+   "where": "growth-4-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:api-4-escalation",
+   "kind": "if_not_closed",
+   "where": "api-4-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:notifications-4-escalation",
+   "kind": "if_not_closed",
+   "where": "notifications-4-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:media-4-escalation",
+   "kind": "if_not_closed",
+   "where": "media-4-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:data-5-escalation",
+   "kind": "if_not_closed",
+   "where": "data-5-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  },
+  {
+   "id": "if_not_closed:growth-5-escalation",
+   "kind": "if_not_closed",
+   "where": "growth-5-escalation",
+   "what": "An 'if not closed' step keeps paging after someone acknowledges. In incident.io an acknowledgement stops the escalation.",
+   "draft": "",
+   "check": "no draft",
+   "signed_off_by": ""
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "users": [
+  {
+   "username": "ola@nordmann.xyz",
+   "full_name": "Ola Nordmann",
+   "timezone": "Europe/Oslo"
+  },
+  {
+   "username": "kari@nordmann.xyz",
+   "full_name": "Kari Nordmann",
+   "timezone": "Europe/Oslo"
+  }
+ ],
+ "teams": [
+  {
+   "name": "Team ONE",
+   "members": [
+    {
+     "username": "ola@nordmann.xyz",
+     "role": "user"
+    },
+    {
+     "username": "kari@nordmann.xyz",
+     "role": "user"
+    }
+   ],
+   "delete_default_resources": false
+  }
+ ],
+ "schedules": [
+  {
+   "name": "main_schedule",
+   "timezone": "Europe/Oslo",
+   "team": "Team ONE",
+   "rotations": [
+    {
+     "name": "team1rotation",
+     "type": "hourly",
+     "length": 1,
+     "start_date": "2019-10-30T00:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "ola@nordmann.xyz"
+      },
+      {
+       "type": "user",
+       "name": "kari@nordmann.xyz"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "escalations": [],
+ "routing_rules": [
+  {
+   "team": "Team ONE",
+   "name": "default (implied)",
+   "order": 99,
+   "timezone": "Europe/Oslo",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "main_schedule"
+   },
+   "implied": true
+  }
+ ],
+ "timezone": "Europe/Oslo",
+ "name": "dominigeiger-infra",
+ "source": "public",
+ "repo": "asmadsen/dominigeiger-infra",
+ "commit": "41bc7795a730921d1a241d3add6e910c301f7bb3",
+ "paths": [
+  "opsgenie.tf"
+ ]
+}

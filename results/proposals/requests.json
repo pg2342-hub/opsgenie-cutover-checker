@@ -1,0 +1,1235 @@
+[
+ {
+  "custom_id": "90a0facbcc7a7afe-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "option": {
+        "type": "string",
+        "enum": [
+         "treat_as_not_acked",
+         "separate_path_after_ack",
+         "leave_for_person"
+        ]
+       },
+       "reason": {
+        "type": "string"
+       },
+       "reviewer_note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "option",
+       "reason",
+       "reviewer_note"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "This Opsgenie escalation has at least one 'if-not-closed' step.\n\nUsed by 27 escalation(s) with this shape.\nSteps (delay in minutes after the alert; recipients are numbered, the same number means the same recipient):\n[\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"default\",\n  \"delay\": 0,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"next\",\n  \"delay\": 5,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-closed\",\n  \"notify_type\": \"default\",\n  \"delay\": 30,\n  \"recipient\": \"user 2\"\n }\n]\n\nOptions:\n- treat_as_not_acked: Port the step as a normal level. It stops once someone acknowledges, so the person it named is no longer paged after an acknowledgement.\n- separate_path_after_ack: Leave the step out of the escalation path and add a workflow that pages that person if the alert is still open at the same delay. Needs a workflow the checker does not write.\n- leave_for_person: Do not port the step; list it for the team to decide.\n\nPick the option that keeps the paging closest to what the team gets today without surprising anyone, give the reason in one or two sentences, and write a short note for the engineer who signs this off saying what they should confirm with the team."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "90a0facbcc7a7afe-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "option": {
+        "type": "string",
+        "enum": [
+         "treat_as_not_acked",
+         "separate_path_after_ack",
+         "leave_for_person"
+        ]
+       },
+       "reason": {
+        "type": "string"
+       },
+       "reviewer_note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "option",
+       "reason",
+       "reviewer_note"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "This Opsgenie escalation has at least one 'if-not-closed' step.\n\nUsed by 27 escalation(s) with this shape.\nSteps (delay in minutes after the alert; recipients are numbered, the same number means the same recipient):\n[\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"default\",\n  \"delay\": 0,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"next\",\n  \"delay\": 5,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-closed\",\n  \"notify_type\": \"default\",\n  \"delay\": 30,\n  \"recipient\": \"user 2\"\n }\n]\n\nOptions:\n- treat_as_not_acked: Port the step as a normal level. It stops once someone acknowledges, so the person it named is no longer paged after an acknowledgement.\n- separate_path_after_ack: Leave the step out of the escalation path and add a workflow that pages that person if the alert is still open at the same delay. Needs a workflow the checker does not write.\n- leave_for_person: Do not port the step; list it for the team to decide.\n\nPick the option that keeps the paging closest to what the team gets today without surprising anyone, give the reason in one or two sentences, and write a short note for the engineer who signs this off saying what they should confirm with the team."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "90a0facbcc7a7afe-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "option": {
+        "type": "string",
+        "enum": [
+         "treat_as_not_acked",
+         "separate_path_after_ack",
+         "leave_for_person"
+        ]
+       },
+       "reason": {
+        "type": "string"
+       },
+       "reviewer_note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "option",
+       "reason",
+       "reviewer_note"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "This Opsgenie escalation has at least one 'if-not-closed' step.\n\nUsed by 27 escalation(s) with this shape.\nSteps (delay in minutes after the alert; recipients are numbered, the same number means the same recipient):\n[\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"default\",\n  \"delay\": 0,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-acked\",\n  \"notify_type\": \"next\",\n  \"delay\": 5,\n  \"recipient\": \"schedule 1\"\n },\n {\n  \"condition\": \"if-not-closed\",\n  \"notify_type\": \"default\",\n  \"delay\": 30,\n  \"recipient\": \"user 2\"\n }\n]\n\nOptions:\n- treat_as_not_acked: Port the step as a normal level. It stops once someone acknowledges, so the person it named is no longer paged after an acknowledgement.\n- separate_path_after_ack: Leave the step out of the escalation path and add a workflow that pages that person if the alert is still open at the same delay. Needs a workflow the checker does not write.\n- leave_for_person: Do not port the step; list it for the team to decide.\n\nPick the option that keeps the paging closest to what the team gets today without surprising anyone, give the reason in one or two sentences, and write a short note for the engineer who signs this off saying what they should confirm with the team."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "278d3509d8c81cd1-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): (?i)disk (?-i)FULL on .*\nUsed in 14 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "278d3509d8c81cd1-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): (?i)disk (?-i)FULL on .*\nUsed in 14 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "278d3509d8c81cd1-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): (?i)disk (?-i)FULL on .*\nUsed in 14 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "9d12e5f8c4374abf-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^db-\\d++\\b.*\nUsed in 6 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "9d12e5f8c4374abf-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^db-\\d++\\b.*\nUsed in 6 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "9d12e5f8c4374abf-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^db-\\d++\\b.*\nUsed in 6 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "620b6c9489764add-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^api-\\p{Alpha}+ 5\\d\\d.*\nUsed in 4 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "620b6c9489764add-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^api-\\p{Alpha}+ 5\\d\\d.*\nUsed in 4 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "620b6c9489764add-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): ^api-\\p{Alpha}+ 5\\d\\d.*\nUsed in 4 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "cd91901337858615-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Q[cron]\\E .*\nUsed in 10 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "cd91901337858615-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Q[cron]\\E .*\nUsed in 10 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "cd91901337858615-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Q[cron]\\E .*\nUsed in 10 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "c7ac212f7984693a-r1",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Aetl-[a-z]+\\z\nUsed in 9 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "c7ac212f7984693a-r2",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Aetl-[a-z]+\\z\nUsed in 9 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ },
+ {
+  "custom_id": "c7ac212f7984693a-r3",
+  "params": {
+   "model": "claude-opus-5-5",
+   "max_tokens": 16000,
+   "thinking": {
+    "type": "adaptive"
+   },
+   "output_config": {
+    "effort": "high",
+    "format": {
+     "type": "json_schema",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "js_pattern": {
+        "type": "string"
+       },
+       "flags": {
+        "type": "string"
+       },
+       "test_strings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "should_match": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "text",
+          "should_match"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js_pattern",
+       "flags",
+       "test_strings",
+       "reason"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "system": [
+    {
+     "type": "text",
+     "text": "You help an engineer move on-call configuration from Opsgenie to incident.io.\nYou see one review item at a time: something a code translator could not decide on its own.\nYour answer is a draft. Code checks it, and an engineer signs off before anything is applied.\n\nFacts you can rely on:\n- Opsgenie evaluates a routing condition with operation \"matches\" using Java's String.matches(pattern),\n  which must match the whole string. Java syntax applies: possessive quantifiers (a++), atomic groups,\n  \\A, \\z, \\Z, \\Q...\\E quoting, \\p{Alpha} and other POSIX classes, and inline flags such as (?i) and\n  (?-i) that switch on or off from that point in the pattern.\n- incident.io runs the replacement as JavaScript: new RegExp(pattern, flags).test(value). test() finds a\n  match anywhere, so the pattern must anchor itself to the whole string. Do not use the \"g\" or \"y\" flags.\n  JavaScript has no possessive quantifiers, no atomic groups, no \\A or \\z, no \\Q...\\E and no mid-pattern\n  flag switches. Lookaheads, non-capturing groups, named groups and the \"u\" flag are available.\n- Opsgenie escalation rules fire at a delay after the alert is created. A step with condition\n  \"if-not-acked\" stops once someone acknowledges. A step with condition \"if-not-closed\" keeps going\n  after an acknowledgement until the alert is closed. In incident.io an acknowledgement stops the whole\n  escalation path, so an \"if-not-closed\" step has no exact equivalent.\n\nBe exact. When you are unsure, say so in the note rather than guessing.",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "messages": [
+    {
+     "role": "user",
+     "content": "Rewrite this Opsgenie routing regex for incident.io.\n\nField: message\nJava pattern (used with String.matches): \\Aetl-[a-z]+\\z\nUsed in 9 routing rule(s).\n\nReturn a JavaScript pattern and flags that give the same verdict as Java for every possible string, 8 to 15 test strings that would catch a wrong rewrite (include near misses and letter-case cases), whether Java matches each, and a one or two sentence reason."
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1153 @@
+{
+ "name": "synthetic-40",
+ "source": "synthetic",
+ "timezone": "America/New_York",
+ "users": [
+  {
+   "username": "dina.singh@example.com",
+   "full_name": "Dina Singh",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "hana.bose@example.com",
+   "full_name": "Hana Bose",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "pia.jensen@example.com",
+   "full_name": "Pia Jensen",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "noah.ekwueme@example.com",
+   "full_name": "Noah Ekwueme",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "ravi.xu@example.com",
+   "full_name": "Ravi Xu",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "cal.brennan@example.com",
+   "full_name": "Cal Brennan",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "ben.quist@example.com",
+   "full_name": "Ben Quist",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "isla.bose@example.com",
+   "full_name": "Isla Bose",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "maya.tanaka@example.com",
+   "full_name": "Maya Tanaka",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "dina.chen@example.com",
+   "full_name": "Dina Chen",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "dev.fischer@example.com",
+   "full_name": "Dev Fischer",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "milo.kowalski@example.com",
+   "full_name": "Milo Kowalski",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "jack.zhang@example.com",
+   "full_name": "Jack Zhang",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "gus.varga@example.com",
+   "full_name": "Gus Varga",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "hana.diaz@example.com",
+   "full_name": "Hana Diaz",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "amir.bose@example.com",
+   "full_name": "Amir Bose",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "uma.xu@example.com",
+   "full_name": "Uma Xu",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "vik.haddad@example.com",
+   "full_name": "Vik Haddad",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "jack.jensen@example.com",
+   "full_name": "Jack Jensen",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "kira.quist@example.com",
+   "full_name": "Kira Quist",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "sara.okafor@example.com",
+   "full_name": "Sara Okafor",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "kira.singh@example.com",
+   "full_name": "Kira Singh",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "noah.patel@example.com",
+   "full_name": "Noah Patel",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "bea.quist@example.com",
+   "full_name": "Bea Quist",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "ella.fischer@example.com",
+   "full_name": "Ella Fischer",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "lena.garcia@example.com",
+   "full_name": "Lena Garcia",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "milo.zhang@example.com",
+   "full_name": "Milo Zhang",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "lena.adler@example.com",
+   "full_name": "Lena Adler",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "dina.tanaka@example.com",
+   "full_name": "Dina Tanaka",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "theo.diaz@example.com",
+   "full_name": "Theo Diaz",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "maya.brennan@example.com",
+   "full_name": "Maya Brennan",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "pia.okafor@example.com",
+   "full_name": "Pia Okafor",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "dina.diaz@example.com",
+   "full_name": "Dina Diaz",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "eli.ueda@example.com",
+   "full_name": "Eli Ueda",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "sara.chen@example.com",
+   "full_name": "Sara Chen",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "ivan.singh@example.com",
+   "full_name": "Ivan Singh",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "pia.costa@example.com",
+   "full_name": "Pia Costa",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "chloe.zhang@example.com",
+   "full_name": "Chloe Zhang",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "jack.tanaka@example.com",
+   "full_name": "Jack Tanaka",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "yusuf.fischer@example.com",
+   "full_name": "Yusuf Fischer",
+   "timezone": "America/New_York"
+  }
+ ],
+ "teams": [
+  {
+   "name": "leads",
+   "members": [
+    {
+     "username": "dina.singh@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "hana.bose@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "pia.jensen@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "noah.ekwueme@example.com",
+     "role": "admin"
+    }
+   ]
+  },
+  {
+   "name": "platform",
+   "members": [
+    {
+     "username": "ravi.xu@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "cal.brennan@example.com",
+     "role": "user"
+    },
+    {
+     "username": "ben.quist@example.com",
+     "role": "user"
+    },
+    {
+     "username": "isla.bose@example.com",
+     "role": "user"
+    },
+    {
+     "username": "maya.tanaka@example.com",
+     "role": "user"
+    },
+    {
+     "username": "dina.chen@example.com",
+     "role": "user"
+    },
+    {
+     "username": "dev.fischer@example.com",
+     "role": "user"
+    },
+    {
+     "username": "milo.kowalski@example.com",
+     "role": "user"
+    }
+   ]
+  },
+  {
+   "name": "payments",
+   "members": [
+    {
+     "username": "jack.zhang@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "gus.varga@example.com",
+     "role": "user"
+    },
+    {
+     "username": "hana.diaz@example.com",
+     "role": "user"
+    },
+    {
+     "username": "amir.bose@example.com",
+     "role": "user"
+    },
+    {
+     "username": "uma.xu@example.com",
+     "role": "user"
+    },
+    {
+     "username": "vik.haddad@example.com",
+     "role": "user"
+    },
+    {
+     "username": "jack.jensen@example.com",
+     "role": "user"
+    },
+    {
+     "username": "kira.quist@example.com",
+     "role": "user"
+    }
+   ]
+  },
+  {
+   "name": "web",
+   "members": [
+    {
+     "username": "sara.okafor@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "kira.singh@example.com",
+     "role": "user"
+    },
+    {
+     "username": "noah.patel@example.com",
+     "role": "user"
+    },
+    {
+     "username": "bea.quist@example.com",
+     "role": "user"
+    },
+    {
+     "username": "ella.fischer@example.com",
+     "role": "user"
+    },
+    {
+     "username": "lena.garcia@example.com",
+     "role": "user"
+    },
+    {
+     "username": "milo.zhang@example.com",
+     "role": "user"
+    },
+    {
+     "username": "lena.adler@example.com",
+     "role": "user"
+    }
+   ]
+  },
+  {
+   "name": "data",
+   "members": [
+    {
+     "username": "dina.tanaka@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "theo.diaz@example.com",
+     "role": "user"
+    },
+    {
+     "username": "maya.brennan@example.com",
+     "role": "user"
+    },
+    {
+     "username": "pia.okafor@example.com",
+     "role": "user"
+    },
+    {
+     "username": "dina.diaz@example.com",
+     "role": "user"
+    },
+    {
+     "username": "eli.ueda@example.com",
+     "role": "user"
+    }
+   ]
+  },
+  {
+   "name": "mobile",
+   "members": [
+    {
+     "username": "sara.chen@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "ivan.singh@example.com",
+     "role": "user"
+    },
+    {
+     "username": "pia.costa@example.com",
+     "role": "user"
+    },
+    {
+     "username": "chloe.zhang@example.com",
+     "role": "user"
+    },
+    {
+     "username": "jack.tanaka@example.com",
+     "role": "user"
+    },
+    {
+     "username": "yusuf.fischer@example.com",
+     "role": "user"
+    }
+   ]
+  }
+ ],
+ "schedules": [
+  {
+   "name": "platform-oncall",
+   "timezone": "America/New_York",
+   "team": "platform",
+   "rotations": [
+    {
+     "name": "primary",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-02T15:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "ben.quist@example.com"
+      },
+      {
+       "type": "user",
+       "name": "isla.bose@example.com"
+      },
+      {
+       "type": "user",
+       "name": "maya.tanaka@example.com"
+      },
+      {
+       "type": "user",
+       "name": "dina.chen@example.com"
+      },
+      {
+       "type": "user",
+       "name": "dev.fischer@example.com"
+      },
+      {
+       "type": "user",
+       "name": "milo.kowalski@example.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "payments-oncall",
+   "timezone": "America/New_York",
+   "team": "payments",
+   "rotations": [
+    {
+     "name": "business-hours",
+     "type": "daily",
+     "length": 1,
+     "start_date": "2026-11-02T14:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "gus.varga@example.com"
+      },
+      {
+       "type": "user",
+       "name": "hana.diaz@example.com"
+      },
+      {
+       "type": "user",
+       "name": "amir.bose@example.com"
+      },
+      {
+       "type": "user",
+       "name": "uma.xu@example.com"
+      }
+     ],
+     "time_restriction": {
+      "type": "weekday-and-time-of-day",
+      "restrictions": [
+       {
+        "start_day": "monday",
+        "start_hour": 9,
+        "start_min": 0,
+        "end_day": "monday",
+        "end_hour": 18,
+        "end_min": 0
+       },
+       {
+        "start_day": "tuesday",
+        "start_hour": 9,
+        "start_min": 0,
+        "end_day": "tuesday",
+        "end_hour": 18,
+        "end_min": 0
+       },
+       {
+        "start_day": "wednesday",
+        "start_hour": 9,
+        "start_min": 0,
+        "end_day": "wednesday",
+        "end_hour": 18,
+        "end_min": 0
+       },
+       {
+        "start_day": "thursday",
+        "start_hour": 9,
+        "start_min": 0,
+        "end_day": "thursday",
+        "end_hour": 18,
+        "end_min": 0
+       },
+       {
+        "start_day": "friday",
+        "start_hour": 9,
+        "start_min": 0,
+        "end_day": "friday",
+        "end_hour": 18,
+        "end_min": 0
+       }
+      ]
+     }
+    },
+    {
+     "name": "after-hours",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-02T23:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "vik.haddad@example.com"
+      },
+      {
+       "type": "user",
+       "name": "jack.jensen@example.com"
+      },
+      {
+       "type": "user",
+       "name": "kira.quist@example.com"
+      }
+     ],
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 18,
+        "start_min": 0,
+        "end_hour": 9,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "web-day",
+   "timezone": "America/New_York",
+   "team": "web",
+   "rotations": [
+    {
+     "name": "day",
+     "type": "daily",
+     "length": 1,
+     "start_date": "2026-11-02T14:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "kira.singh@example.com"
+      },
+      {
+       "type": "user",
+       "name": "noah.patel@example.com"
+      },
+      {
+       "type": "user",
+       "name": "bea.quist@example.com"
+      },
+      {
+       "type": "user",
+       "name": "ella.fischer@example.com"
+      },
+      {
+       "type": "user",
+       "name": "lena.garcia@example.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "web-night",
+   "timezone": "America/New_York",
+   "team": "web",
+   "rotations": [
+    {
+     "name": "night",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-02T22:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "lena.garcia@example.com"
+      },
+      {
+       "type": "user",
+       "name": "milo.zhang@example.com"
+      },
+      {
+       "type": "user",
+       "name": "lena.adler@example.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "data-oncall",
+   "timezone": "America/New_York",
+   "team": "data",
+   "rotations": [
+    {
+     "name": "12h",
+     "type": "hourly",
+     "length": 12,
+     "start_date": "2026-11-02T13:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "theo.diaz@example.com"
+      },
+      {
+       "type": "user",
+       "name": "maya.brennan@example.com"
+      },
+      {
+       "type": "user",
+       "name": "pia.okafor@example.com"
+      },
+      {
+       "type": "none"
+      }
+     ]
+    },
+    {
+     "name": "weekend leads",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-02T05:00:00Z",
+     "participants": [
+      {
+       "type": "team",
+       "name": "leads"
+      }
+     ],
+     "time_restriction": {
+      "type": "weekday-and-time-of-day",
+      "restrictions": [
+       {
+        "start_day": "saturday",
+        "start_hour": 0,
+        "start_min": 0,
+        "end_day": "monday",
+        "end_hour": 0,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "mobile-oncall",
+   "timezone": "America/New_York",
+   "team": "mobile",
+   "rotations": [
+    {
+     "name": "primary",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-02T17:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "ivan.singh@example.com"
+      },
+      {
+       "type": "user",
+       "name": "pia.costa@example.com"
+      },
+      {
+       "type": "user",
+       "name": "chloe.zhang@example.com"
+      },
+      {
+       "type": "user",
+       "name": "jack.tanaka@example.com"
+      },
+      {
+       "type": "user",
+       "name": "yusuf.fischer@example.com"
+      }
+     ]
+    },
+    {
+     "name": "secondary",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2026-11-09T17:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "yusuf.fischer@example.com"
+      },
+      {
+       "type": "user",
+       "name": "jack.tanaka@example.com"
+      },
+      {
+       "type": "user",
+       "name": "chloe.zhang@example.com"
+      },
+      {
+       "type": "user",
+       "name": "pia.costa@example.com"
+      },
+      {
+       "type": "user",
+       "name": "ivan.singh@example.com"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "name": "platform-db-escalation",
+   "team": "platform",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "user",
+      "name": "cal.brennan@example.com"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 5,
+     "recipient": {
+      "type": "schedule",
+      "name": "platform-oncall"
+     }
+    }
+   ]
+  },
+  {
+   "name": "platform-escalation",
+   "team": "platform",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "platform-oncall"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 10,
+     "recipient": {
+      "type": "user",
+      "name": "ravi.xu@example.com"
+     }
+    }
+   ]
+  },
+  {
+   "name": "payments-escalation",
+   "team": "payments",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "payments-oncall"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 15,
+     "recipient": {
+      "type": "user",
+      "name": "jack.zhang@example.com"
+     }
+    }
+   ]
+  },
+  {
+   "name": "web-day-escalation",
+   "team": "web",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "web-day"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 5,
+     "recipient": {
+      "type": "user",
+      "name": "sara.okafor@example.com"
+     }
+    }
+   ]
+  },
+  {
+   "name": "web-night-escalation",
+   "team": "web",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "web-night"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 10,
+     "recipient": {
+      "type": "user",
+      "name": "sara.okafor@example.com"
+     }
+    }
+   ]
+  },
+  {
+   "name": "data-escalation",
+   "team": "data",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "data-oncall"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "next",
+     "delay": 5,
+     "recipient": {
+      "type": "schedule",
+      "name": "data-oncall"
+     }
+    },
+    {
+     "condition": "if-not-closed",
+     "notify_type": "default",
+     "delay": 30,
+     "recipient": {
+      "type": "user",
+      "name": "dina.tanaka@example.com"
+     }
+    }
+   ]
+  },
+  {
+   "name": "mobile-escalation",
+   "team": "mobile",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "mobile-oncall"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "admins",
+     "delay": 10,
+     "recipient": {
+      "type": "team",
+      "name": "mobile"
+     }
+    }
+   ],
+   "repeat": {
+    "wait_interval": 10,
+    "count": 1,
+    "reset_recipient_states": false,
+    "close_alert_after_all": false
+   }
+  }
+ ],
+ "routing_rules": [
+  {
+   "team": "platform",
+   "name": "ignore test alerts",
+   "order": 0,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all-conditions",
+    "conditions": [
+     {
+      "field": "message",
+      "operation": "contains",
+      "expected_value": "[test]",
+      "not": false
+     }
+    ]
+   },
+   "notify": {
+    "type": "none"
+   }
+  },
+  {
+   "team": "platform",
+   "name": "database",
+   "order": 1,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-any-condition",
+    "conditions": [
+     {
+      "field": "tags",
+      "operation": "contains",
+      "expected_value": "db",
+      "not": false
+     },
+     {
+      "field": "message",
+      "operation": "matches",
+      "expected_value": "(?i)disk (?-i)FULL on .*",
+      "not": false
+     }
+    ]
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "platform-db-escalation"
+   }
+  },
+  {
+   "team": "platform",
+   "name": "urgent",
+   "order": 2,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all-conditions",
+    "conditions": [
+     {
+      "field": "priority",
+      "operation": "equals",
+      "expected_value": "P1",
+      "not": false
+     }
+    ]
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "platform-escalation"
+   }
+  },
+  {
+   "team": "platform",
+   "name": "checkout non-prod",
+   "order": 3,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all-conditions",
+    "conditions": [
+     {
+      "field": "tags",
+      "operation": "contains",
+      "expected_value": "service:checkout",
+      "not": false
+     },
+     {
+      "field": "extra-properties",
+      "operation": "equals",
+      "expected_value": "prod",
+      "not": true,
+      "key": "env"
+     }
+    ]
+   },
+   "notify": {
+    "type": "none"
+   }
+  },
+  {
+   "team": "platform",
+   "name": "default",
+   "order": 4,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "platform-escalation"
+   }
+  },
+  {
+   "team": "payments",
+   "name": "default",
+   "order": 0,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "payments-escalation"
+   }
+  },
+  {
+   "team": "web",
+   "name": "working hours",
+   "order": 0,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "web-day-escalation"
+   },
+   "time_restriction": {
+    "type": "weekday-and-time-of-day",
+    "restrictions": [
+     {
+      "start_day": "monday",
+      "start_hour": 9,
+      "start_min": 0,
+      "end_day": "monday",
+      "end_hour": 17,
+      "end_min": 0
+     },
+     {
+      "start_day": "tuesday",
+      "start_hour": 9,
+      "start_min": 0,
+      "end_day": "tuesday",
+      "end_hour": 17,
+      "end_min": 0
+     },
+     {
+      "start_day": "wednesday",
+      "start_hour": 9,
+      "start_min": 0,
+      "end_day": "wednesday",
+      "end_hour": 17,
+      "end_min": 0
+     },
+     {
+      "start_day": "thursday",
+      "start_hour": 9,
+      "start_min": 0,
+      "end_day": "thursday",
+      "end_hour": 17,
+      "end_min": 0
+     },
+     {
+      "start_day": "friday",
+      "start_hour": 9,
+      "start_min": 0,
+      "end_day": "friday",
+      "end_hour": 17,
+      "end_min": 0
+     }
+    ]
+   }
+  },
+  {
+   "team": "web",
+   "name": "default",
+   "order": 1,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "web-night-escalation"
+   }
+  },
+  {
+   "team": "data",
+   "name": "batch jobs",
+   "order": 0,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all-conditions",
+    "conditions": [
+     {
+      "field": "message",
+      "operation": "matches",
+      "expected_value": "\\Aetl-[a-z]+\\z",
+      "not": false
+     }
+    ]
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "data-oncall"
+   }
+  },
+  {
+   "team": "data",
+   "name": "default",
+   "order": 1,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "data-escalation"
+   }
+  },
+  {
+   "team": "mobile",
+   "name": "default",
+   "order": 0,
+   "timezone": "America/New_York",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "mobile-escalation"
+   }
+  }
+ ]
+}

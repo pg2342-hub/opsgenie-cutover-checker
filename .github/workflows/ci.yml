@@ -1,0 +1,45 @@
+name: ci
+# Every push: tests, the full replay on all orgs from saved drafts, and terraform validate
+# on the generated incident.io config. No model calls.
+on:
+  push:
+  pull_request:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: hashicorp/setup-terraform@v3
+      - run: pip install -r requirements.txt
+      - name: Public configs still convert to the committed copies
+        run: |
+          scripts/fetch_public.sh
+          python -m occ.load_public
+          git diff --exit-code data/public
+      - run: pytest -q tests
+      - name: Port and replay every org
+        run: python scripts/run_all.py
+      - name: terraform validate on the generated config
+        run: |
+          for d in generated/synthetic-200/checked generated/synthetic-200/reviewed generated/service-alerting-prototype/checked; do
+            [ -d "$d" ] || continue
+            echo "== $d"
+            (cd "$d" && terraform init -backend=false -input=false >/dev/null && terraform validate)
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            results/
+            generated/

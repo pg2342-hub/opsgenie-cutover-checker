@@ -1,0 +1,1503 @@
+{
+ "terraform": {
+  "required_providers": {
+   "incident": {
+    "source": "incident-io/incident",
+    "version": "~> 7.0"
+   }
+  }
+ },
+ "data": {
+  "incident_user": {
+   "ben_quist": {
+    "email": "ben.quist@example.com"
+   },
+   "isla_bose": {
+    "email": "isla.bose@example.com"
+   },
+   "maya_tanaka": {
+    "email": "maya.tanaka@example.com"
+   },
+   "dina_chen": {
+    "email": "dina.chen@example.com"
+   },
+   "dev_fischer": {
+    "email": "dev.fischer@example.com"
+   },
+   "milo_kowalski": {
+    "email": "milo.kowalski@example.com"
+   },
+   "gus_varga": {
+    "email": "gus.varga@example.com"
+   },
+   "hana_diaz": {
+    "email": "hana.diaz@example.com"
+   },
+   "amir_bose": {
+    "email": "amir.bose@example.com"
+   },
+   "uma_xu": {
+    "email": "uma.xu@example.com"
+   },
+   "vik_haddad": {
+    "email": "vik.haddad@example.com"
+   },
+   "jack_jensen": {
+    "email": "jack.jensen@example.com"
+   },
+   "kira_quist": {
+    "email": "kira.quist@example.com"
+   },
+   "kira_singh": {
+    "email": "kira.singh@example.com"
+   },
+   "noah_patel": {
+    "email": "noah.patel@example.com"
+   },
+   "bea_quist": {
+    "email": "bea.quist@example.com"
+   },
+   "ella_fischer": {
+    "email": "ella.fischer@example.com"
+   },
+   "lena_garcia": {
+    "email": "lena.garcia@example.com"
+   },
+   "milo_zhang": {
+    "email": "milo.zhang@example.com"
+   },
+   "lena_adler": {
+    "email": "lena.adler@example.com"
+   },
+   "theo_diaz": {
+    "email": "theo.diaz@example.com"
+   },
+   "maya_brennan": {
+    "email": "maya.brennan@example.com"
+   },
+   "pia_okafor": {
+    "email": "pia.okafor@example.com"
+   },
+   "dina_singh": {
+    "email": "dina.singh@example.com"
+   },
+   "hana_bose": {
+    "email": "hana.bose@example.com"
+   },
+   "pia_jensen": {
+    "email": "pia.jensen@example.com"
+   },
+   "noah_ekwueme": {
+    "email": "noah.ekwueme@example.com"
+   },
+   "ivan_singh": {
+    "email": "ivan.singh@example.com"
+   },
+   "pia_costa": {
+    "email": "pia.costa@example.com"
+   },
+   "chloe_zhang": {
+    "email": "chloe.zhang@example.com"
+   },
+   "jack_tanaka": {
+    "email": "jack.tanaka@example.com"
+   },
+   "yusuf_fischer": {
+    "email": "yusuf.fischer@example.com"
+   },
+   "cal_brennan": {
+    "email": "cal.brennan@example.com"
+   },
+   "ravi_xu": {
+    "email": "ravi.xu@example.com"
+   },
+   "jack_zhang": {
+    "email": "jack.zhang@example.com"
+   },
+   "sara_okafor": {
+    "email": "sara.okafor@example.com"
+   },
+   "dina_tanaka": {
+    "email": "dina.tanaka@example.com"
+   },
+   "sara_chen": {
+    "email": "sara.chen@example.com"
+   }
+  }
+ },
+ "resource": {
+  "incident_schedule": {
+   "platform_oncall": {
+    "name": "platform-oncall",
+    "timezone": "America/New_York"
+   },
+   "payments_oncall": {
+    "name": "payments-oncall",
+    "timezone": "America/New_York"
+   },
+   "web_day": {
+    "name": "web-day",
+    "timezone": "America/New_York"
+   },
+   "web_night": {
+    "name": "web-night",
+    "timezone": "America/New_York"
+   },
+   "data_oncall": {
+    "name": "data-oncall",
+    "timezone": "America/New_York"
+   },
+   "mobile_oncall": {
+    "name": "mobile-oncall",
+    "timezone": "America/New_York"
+   },
+   "data_oncall_next_on_call": {
+    "name": "data-oncall (next on-call)",
+    "timezone": "America/New_York"
+   }
+  },
+  "incident_schedule_rotation": {
+   "platform_oncall_primary": {
+    "schedule_id": "${incident_schedule.platform_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T15:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "primary",
+    "users": [
+     "${data.incident_user.ben_quist.id}",
+     "${data.incident_user.isla_bose.id}",
+     "${data.incident_user.maya_tanaka.id}",
+     "${data.incident_user.dina_chen.id}",
+     "${data.incident_user.dev_fischer.id}",
+     "${data.incident_user.milo_kowalski.id}"
+    ]
+   },
+   "payments_oncall_business_hours": {
+    "schedule_id": "${incident_schedule.payments_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T14:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "daily"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "working_intervals": [
+     {
+      "weekday": "monday",
+      "start_time": "09:00",
+      "end_time": "18:00"
+     },
+     {
+      "weekday": "tuesday",
+      "start_time": "09:00",
+      "end_time": "18:00"
+     },
+     {
+      "weekday": "wednesday",
+      "start_time": "09:00",
+      "end_time": "18:00"
+     },
+     {
+      "weekday": "thursday",
+      "start_time": "09:00",
+      "end_time": "18:00"
+     },
+     {
+      "weekday": "friday",
+      "start_time": "09:00",
+      "end_time": "18:00"
+     }
+    ],
+    "name": "business-hours",
+    "users": [
+     "${data.incident_user.gus_varga.id}",
+     "${data.incident_user.hana_diaz.id}",
+     "${data.incident_user.amir_bose.id}",
+     "${data.incident_user.uma_xu.id}"
+    ]
+   },
+   "payments_oncall_after_hours": {
+    "schedule_id": "${incident_schedule.payments_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T23:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "working_intervals": [
+     {
+      "weekday": "monday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "tuesday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "wednesday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "thursday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "friday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "saturday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     },
+     {
+      "weekday": "sunday",
+      "start_time": "18:00",
+      "end_time": "09:00"
+     }
+    ],
+    "name": "after-hours",
+    "users": [
+     "${data.incident_user.vik_haddad.id}",
+     "${data.incident_user.jack_jensen.id}",
+     "${data.incident_user.kira_quist.id}"
+    ]
+   },
+   "web_day_day": {
+    "schedule_id": "${incident_schedule.web_day.id}",
+    "first_interval_starts_at": "2026-11-02T14:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "daily"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "day",
+    "users": [
+     "${data.incident_user.kira_singh.id}",
+     "${data.incident_user.noah_patel.id}",
+     "${data.incident_user.bea_quist.id}",
+     "${data.incident_user.ella_fischer.id}",
+     "${data.incident_user.lena_garcia.id}"
+    ]
+   },
+   "web_night_night": {
+    "schedule_id": "${incident_schedule.web_night.id}",
+    "first_interval_starts_at": "2026-11-02T22:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "night",
+    "users": [
+     "${data.incident_user.lena_garcia.id}",
+     "${data.incident_user.milo_zhang.id}",
+     "${data.incident_user.lena_adler.id}"
+    ]
+   },
+   "data_oncall_12h": {
+    "schedule_id": "${incident_schedule.data_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T13:00:00Z",
+    "handovers": [
+     {
+      "interval": 12,
+      "interval_type": "hourly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "12h",
+    "users": [
+     "${data.incident_user.theo_diaz.id}",
+     "${data.incident_user.maya_brennan.id}",
+     "${data.incident_user.pia_okafor.id}",
+     "NOBODY"
+    ]
+   },
+   "data_oncall_weekend_leads": {
+    "schedule_id": "${incident_schedule.data_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T05:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "working_intervals": [
+     {
+      "weekday": "saturday",
+      "start_time": "00:00",
+      "end_time": "12:00"
+     },
+     {
+      "weekday": "saturday",
+      "start_time": "12:00",
+      "end_time": "00:00"
+     },
+     {
+      "weekday": "sunday",
+      "start_time": "00:00",
+      "end_time": "12:00"
+     },
+     {
+      "weekday": "sunday",
+      "start_time": "12:00",
+      "end_time": "00:00"
+     }
+    ],
+    "name": "weekend leads (leads team)",
+    "users": [
+     "${data.incident_user.dina_singh.id}",
+     "${data.incident_user.hana_bose.id}",
+     "${data.incident_user.pia_jensen.id}",
+     "${data.incident_user.noah_ekwueme.id}"
+    ],
+    "concurrent_shifts": 4
+   },
+   "mobile_oncall_primary": {
+    "schedule_id": "${incident_schedule.mobile_oncall.id}",
+    "first_interval_starts_at": "2026-11-02T17:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "primary",
+    "users": [
+     "${data.incident_user.ivan_singh.id}",
+     "${data.incident_user.pia_costa.id}",
+     "${data.incident_user.chloe_zhang.id}",
+     "${data.incident_user.jack_tanaka.id}",
+     "${data.incident_user.yusuf_fischer.id}"
+    ]
+   },
+   "mobile_oncall_secondary": {
+    "schedule_id": "${incident_schedule.mobile_oncall.id}",
+    "first_interval_starts_at": "2026-11-09T17:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "secondary",
+    "users": [
+     "${data.incident_user.yusuf_fischer.id}",
+     "${data.incident_user.jack_tanaka.id}",
+     "${data.incident_user.chloe_zhang.id}",
+     "${data.incident_user.pia_costa.id}",
+     "${data.incident_user.ivan_singh.id}"
+    ]
+   },
+   "data_oncall_next_on_call_12h": {
+    "schedule_id": "${incident_schedule.data_oncall_next_on_call.id}",
+    "first_interval_starts_at": "2026-11-02T13:00:00Z",
+    "handovers": [
+     {
+      "interval": 12,
+      "interval_type": "hourly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "12h",
+    "users": [
+     "${data.incident_user.maya_brennan.id}",
+     "${data.incident_user.pia_okafor.id}",
+     "NOBODY",
+     "${data.incident_user.theo_diaz.id}"
+    ]
+   },
+   "data_oncall_next_on_call_weekend_leads": {
+    "schedule_id": "${incident_schedule.data_oncall_next_on_call.id}",
+    "first_interval_starts_at": "2026-11-02T05:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "weekend leads (leads team)",
+    "users": [
+     "${data.incident_user.dina_singh.id}",
+     "${data.incident_user.hana_bose.id}",
+     "${data.incident_user.pia_jensen.id}",
+     "${data.incident_user.noah_ekwueme.id}"
+    ],
+    "concurrent_shifts": 4
+   }
+  },
+  "incident_alert_source": {
+   "opsgenie_forward": {
+    "name": "Alerts (parallel run)",
+    "source_type": "http"
+   }
+  },
+  "incident_alert_attribute": {
+   "opsgenie_route": {
+    "name": "Opsgenie route",
+    "type": "String",
+    "array": false
+   },
+   "opsgenie_team": {
+    "name": "Opsgenie team",
+    "type": "String",
+    "array": false
+   }
+  },
+  "incident_alert_source_attribute": {
+   "opsgenie_route": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_route.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"platform\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => x.includes(\"[test]\"))))) return \"platform__ignore_test_alerts_0\";\n    if ((((a.tags||[]).some(x => x === \"db\")) || ((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"platform__database_1\";\n    if ((([a.priority||'P3'].some(x => x === \"P1\")))) return \"platform__urgent_2\";\n    if ((((a.tags||[]).some(x => x === \"service:checkout\")) && (!((Object.prototype.hasOwnProperty.call(a.details||{}, \"env\") ? [a.details[\"env\"]] : []).some(x => x === \"prod\"))))) return \"platform__checkout_non_prod_3\";\n    if (true) return \"platform__default_4\";\n    return 'none';\n  }\n  if (t === \"payments\") {\n    if (true) return \"payments__default_0\";\n    return 'none';\n  }\n  if (t === \"web\") {\n    if (true) {\n      var f = null;\n      if (f === null && true) f = \"web__default_1\";\n      return \"web__working_hours_0\" + '|else:' + (f === null ? 'none' : f);\n    }\n    if (true) return \"web__default_1\";\n    return 'none';\n  }\n  if (t === \"data\") {\n    if ((((a[\"message\"]==null ? [] : [a[\"message\"]]).some(x => /(?!)/.test(x))))) return \"data__batch_jobs_0\";\n    if (true) return \"data__default_1\";\n    return 'none';\n  }\n  if (t === \"mobile\") {\n    if (true) return \"mobile__default_0\";\n    return 'none';\n  }\n  return 'none';\n})($)",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   },
+   "opsgenie_team": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_team.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "$.team",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "incident_escalation_path": {
+   "platform_db_escalation": {
+    "name": "platform-db-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.cal_brennan.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.platform_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "platform_escalation": {
+    "name": "platform-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.platform_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 600,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.ravi_xu.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "payments_escalation": {
+    "name": "payments-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.payments_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 900,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.jack_zhang.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "web_day_escalation": {
+    "name": "web-day-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.web_day.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.sara_okafor.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "web_working_hours_else_nothing": {
+    "name": "web: working hours (else nothing)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "branch": {
+         "if": {
+          "working_hours_active": "web_working_hours_0_hours"
+         },
+         "then": "in_hours",
+         "else": "out_of_hours"
+        }
+       }
+      ]
+     },
+     "in_hours": {
+      "nodes": [
+       {
+        "escalation_path": {
+         "escalation_path_id": "${incident_escalation_path.web_day_escalation.id}"
+        }
+       }
+      ]
+     },
+     "out_of_hours": {
+      "nodes": []
+     }
+    },
+    "working_hours": [
+     {
+      "id": "web_working_hours_0_hours",
+      "name": "working hours",
+      "timezone": "America/New_York",
+      "weekday_intervals": [
+       {
+        "weekday": "monday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "tuesday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "wednesday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "thursday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "friday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       }
+      ]
+     }
+    ]
+   },
+   "web_night_escalation": {
+    "name": "web-night-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.web_night.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 600,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.sara_okafor.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "web_working_hours_else_default": {
+    "name": "web: working hours (else default)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "branch": {
+         "if": {
+          "working_hours_active": "web_working_hours_0_hours"
+         },
+         "then": "in_hours",
+         "else": "out_of_hours"
+        }
+       }
+      ]
+     },
+     "in_hours": {
+      "nodes": [
+       {
+        "escalation_path": {
+         "escalation_path_id": "${incident_escalation_path.web_day_escalation.id}"
+        }
+       }
+      ]
+     },
+     "out_of_hours": {
+      "nodes": [
+       {
+        "escalation_path": {
+         "escalation_path_id": "${incident_escalation_path.web_night_escalation.id}"
+        }
+       }
+      ]
+     }
+    },
+    "working_hours": [
+     {
+      "id": "web_working_hours_0_hours",
+      "name": "working hours",
+      "timezone": "America/New_York",
+      "weekday_intervals": [
+       {
+        "weekday": "monday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "tuesday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "wednesday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "thursday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       },
+       {
+        "weekday": "friday",
+        "start_time": "09:00",
+        "end_time": "17:00"
+       }
+      ]
+     }
+    ]
+   },
+   "data_oncall_on_call": {
+    "name": "data-oncall (on-call)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.data_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       }
+      ]
+     }
+    }
+   },
+   "data_escalation": {
+    "name": "data-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.data_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.data_oncall_next_on_call.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 1500,
+         "ack_mode": "first"
+        }
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.dina_tanaka.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "mobile_escalation": {
+    "name": "mobile-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.mobile_oncall.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 600,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.sara_chen.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 600,
+         "ack_mode": "first"
+        }
+       },
+       {
+        "loop": {
+         "back_to": "start",
+         "times": 1
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "incident_alert_route": {
+   "platform_database_1": {
+    "name": "platform__database_1",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "platform__database_1"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.platform_db_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "platform_urgent_2": {
+    "name": "platform__urgent_2",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "platform__urgent_2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.platform_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "platform_default_4": {
+    "name": "platform__default_4",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "platform__default_4"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.platform_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "payments_default_0": {
+    "name": "payments__default_0",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "payments__default_0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.payments_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "web_working_hours_0_else_none": {
+    "name": "web__working_hours_0|else:none",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "web__working_hours_0|else:none"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.web_working_hours_else_nothing.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "web_working_hours_0_else_web_default_1": {
+    "name": "web__working_hours_0|else:web__default_1",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "web__working_hours_0|else:web__default_1"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.web_working_hours_else_default.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "web_default_1": {
+    "name": "web__default_1",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "web__default_1"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.web_night_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "data_batch_jobs_0": {
+    "name": "data__batch_jobs_0",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "data__batch_jobs_0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.data_oncall_on_call.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "data_default_1": {
+    "name": "data__default_1",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "data__default_1"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.data_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "mobile_default_0": {
+    "name": "mobile__default_0",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "mobile__default_0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.mobile_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "users": [
+  {
+   "username": "opsgenie-test@cloudposse.com",
+   "full_name": "Opsgenie Test User",
+   "timezone": "America/New_York"
+  },
+  {
+   "username": "opsgenie-test-2@cloudposse.com",
+   "full_name": "Opsgenie Test User 2",
+   "timezone": "America/New_York"
+  }
+ ],
+ "teams": [
+  {
+   "name": "acme",
+   "members": [
+    {
+     "username": "opsgenie-test@cloudposse.com",
+     "role": "admin"
+    }
+   ],
+   "delete_default_resources": false
+  },
+  {
+   "name": "acme.dev",
+   "members": [
+    {
+     "username": "opsgenie-test@cloudposse.com",
+     "role": "admin"
+    }
+   ],
+   "delete_default_resources": true
+  },
+  {
+   "name": "acme.dev.some-service",
+   "members": [
+    {
+     "username": "opsgenie-test@cloudposse.com",
+     "role": "admin"
+    }
+   ],
+   "delete_default_resources": true
+  }
+ ],
+ "schedules": [
+  {
+   "name": "acme-default",
+   "timezone": "America/Los_Angeles",
+   "team": "acme",
+   "rotations": [
+    {
+     "name": "acme.default.rotation",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "1970-01-01T00:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "opsgenie-test@cloudposse.com"
+      },
+      {
+       "type": "user",
+       "name": "opsgenie-test-2@cloudposse.com"
+      },
+      {
+       "type": "none"
+      }
+     ],
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 8,
+        "start_min": 0,
+        "end_hour": 20,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "name": "acme.dev.some-service-escalation",
+   "team": "acme.dev",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "team",
+      "name": "acme.dev.some-service"
+     }
+    }
+   ]
+  }
+ ],
+ "routing_rules": [
+  {
+   "team": "acme.dev",
+   "name": "some-service",
+   "order": 0,
+   "timezone": "UTC",
+   "criteria": {
+    "type": "match-all-conditions",
+    "conditions": [
+     {
+      "field": "tags",
+      "operation": "contains",
+      "expected_value": "app:some-service",
+      "not": false
+     }
+    ]
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "acme.dev.some-service-escalation"
+   }
+  },
+  {
+   "team": "acme",
+   "name": "default (implied)",
+   "order": 99,
+   "timezone": "America/Los_Angeles",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "acme-default"
+   },
+   "implied": true
+  }
+ ],
+ "timezone": "America/Los_Angeles",
+ "name": "cloudposse-example",
+ "source": "public",
+ "repo": "cloudposse/terraform-opsgenie-incident-management",
+ "commit": "cd773cad75c13a8391d3a7a46363add1d2db2902",
+ "paths": [
+  "examples/config/resources"
+ ]
+}

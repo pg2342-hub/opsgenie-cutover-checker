@@ -1,0 +1,40 @@
+{
+ "org": "pgr301-exam-infrastructure",
+ "synthetic": false,
+ "people": 3,
+ "teams": 2,
+ "schedules": 2,
+ "routing_rules": 2,
+ "variants": {
+  "naive": {
+   "alerts": 161,
+   "scenarios": 322,
+   "same": 322,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "route_errors": 0,
+   "label": "naive",
+   "review_items": 0,
+   "notes": []
+  },
+  "checked": {
+   "alerts": 161,
+   "scenarios": 322,
+   "same": 322,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "route_errors": 0,
+   "label": "checked",
+   "review_items": 0,
+   "notes": [
+    "rotation 'Tier 1 Schedule Rotation' on 'Tier 1 schedule - Exam deliveries' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported",
+    "rotation 'Supermen Schedule Rotation' on 'supermen_schedule_no_sleep' ended 2019-12-04T08:00:00Z; Opsgenie pages nobody from it, so it is not ported"
+   ]
+  }
+ },
+ "review": []
+}

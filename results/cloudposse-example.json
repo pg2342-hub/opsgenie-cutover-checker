@@ -1,0 +1,37 @@
+{
+ "org": "cloudposse-example",
+ "synthetic": false,
+ "people": 2,
+ "teams": 3,
+ "schedules": 1,
+ "routing_rules": 2,
+ "variants": {
+  "naive": {
+   "alerts": 128,
+   "scenarios": 256,
+   "same": 256,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "route_errors": 0,
+   "label": "naive",
+   "review_items": 0,
+   "notes": []
+  },
+  "checked": {
+   "alerts": 128,
+   "scenarios": 256,
+   "same": 256,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "route_errors": 0,
+   "label": "checked",
+   "review_items": 0,
+   "notes": []
+  }
+ },
+ "review": []
+}

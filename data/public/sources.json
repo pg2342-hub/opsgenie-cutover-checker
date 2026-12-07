@@ -1,0 +1,7 @@
+[
+ {"name": "cloudposse-example", "repo": "cloudposse/terraform-opsgenie-incident-management", "commit": "cd773cad75c13a8391d3a7a46363add1d2db2902", "paths": ["examples/config/resources"]},
+ {"name": "service-alerting-prototype", "repo": "t-young31/service-alerting-prototype", "commit": "698e65996061dde8095c0b8d60c6ec598b2f023f", "paths": ["main.tf", "config.sample.yaml"]},
+ {"name": "dominigeiger-infra", "repo": "asmadsen/dominigeiger-infra", "commit": "41bc7795a730921d1a241d3add6e910c301f7bb3", "paths": ["opsgenie.tf"]},
+ {"name": "pgr301-exam-infrastructure", "repo": "bjornosal/pgr301-exam-infrastructure", "commit": "860947bc63e5b0be8d959dae04df7e839577bc05", "paths": ["alert.tf"]},
+ {"name": "exam-pgr301-infrastructure", "repo": "olaven/exam-pgr301-infrastructure", "commit": "6dd150d6658ea2bb09df9617f68b19ec5d9782fb", "paths": ["opsgenie.tf"]}
+]

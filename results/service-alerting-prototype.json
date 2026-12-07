@@ -1,0 +1,1367 @@
+{
+ "org": "service-alerting-prototype",
+ "synthetic": false,
+ "people": 2,
+ "teams": 1,
+ "schedules": 1,
+ "routing_rules": 1,
+ "variants": {
+  "naive": {
+   "alerts": 125,
+   "scenarios": 250,
+   "same": 42,
+   "different": 208,
+   "by_cause": {
+    "missing pages in incident.io": 83,
+    "different people paged": 125
+   },
+   "by_team": {
+    "test": 208
+   },
+   "examples": [
+    {
+     "team": "test",
+     "at": "2027-02-01T00:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T00:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T00:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T05:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T05:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T06:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T06:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T06:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T08:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T08:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T09:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T09:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T11:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "admin@example.com"
+      ],
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T12:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T12:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T16:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       0,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T17:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T18:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T18:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T18:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T18:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T23:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-01T23:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T00:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T00:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T00:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T00:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T05:59:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T05:59:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T06:00:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T06:00:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T06:01:00Z",
+     "ack_after_min": null,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "missing pages in incident.io",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ],
+      [
+       10,
+       "admin@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    },
+    {
+     "team": "test",
+     "at": "2027-02-02T06:01:00Z",
+     "ack_after_min": 3,
+     "alert": {
+      "team": "test",
+      "message": "CPU above 90% on host-17",
+      "priority": "P3",
+      "tags": [],
+      "details": {},
+      "source": "datadog",
+      "entity": "host-17",
+      "description": ""
+     },
+     "route_key": ",test__test_routing_0,",
+     "cause": "different people paged",
+     "opsgenie": [
+      [
+       5,
+       "test1@example.com"
+      ]
+     ],
+     "incident_io": [
+      [
+       10,
+       "admin@example.com"
+      ]
+     ]
+    }
+   ],
+   "route_errors": 0,
+   "label": "naive",
+   "review_items": 0,
+   "notes": []
+  },
+  "checked": {
+   "alerts": 125,
+   "scenarios": 250,
+   "same": 250,
+   "different": 0,
+   "by_cause": {},
+   "by_team": {},
+   "examples": [],
+   "route_errors": 0,
+   "label": "checked",
+   "review_items": 0,
+   "notes": []
+  }
+ },
+ "review": []
+}

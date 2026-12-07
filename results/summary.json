@@ -1,0 +1,205 @@
+{
+ "synthetic-1000": {
+  "synthetic": true,
+  "people": 1000,
+  "teams": 136,
+  "schedules": 158,
+  "routing_rules": 272,
+  "naive": {
+   "scenarios": 35398,
+   "different": 25655,
+   "by_cause": {
+    "different people paged": 4081,
+    "missing pages in incident.io": 2475,
+    "extra pages in incident.io": 7077,
+    "paged in incident.io, not in Opsgenie": 7658,
+    "someone paged twice": 4364
+   },
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 35398,
+   "different": 3101,
+   "by_cause": {
+    "missing pages in incident.io": 1738,
+    "extra pages in incident.io": 1007,
+    "paged in incident.io, not in Opsgenie": 356
+   },
+   "review_items": 55,
+   "route_errors": 0
+  }
+ },
+ "synthetic-200": {
+  "synthetic": true,
+  "people": 200,
+  "teams": 28,
+  "schedules": 32,
+  "routing_rules": 56,
+  "naive": {
+   "scenarios": 7322,
+   "different": 5360,
+   "by_cause": {
+    "different people paged": 732,
+    "missing pages in incident.io": 448,
+    "extra pages in incident.io": 1526,
+    "paged in incident.io, not in Opsgenie": 1654,
+    "someone paged twice": 1000
+   },
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 7322,
+   "different": 578,
+   "by_cause": {
+    "missing pages in incident.io": 308,
+    "extra pages in incident.io": 192,
+    "paged in incident.io, not in Opsgenie": 78
+   },
+   "review_items": 12,
+   "route_errors": 0
+  }
+ },
+ "synthetic-40": {
+  "synthetic": true,
+  "people": 40,
+  "teams": 6,
+  "schedules": 6,
+  "routing_rules": 11,
+  "naive": {
+   "scenarios": 1316,
+   "different": 1012,
+   "by_cause": {
+    "different people paged": 89,
+    "missing pages in incident.io": 109,
+    "extra pages in incident.io": 292,
+    "paged in incident.io, not in Opsgenie": 336,
+    "someone paged twice": 186
+   },
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 1316,
+   "different": 165,
+   "by_cause": {
+    "missing pages in incident.io": 76,
+    "extra pages in incident.io": 63,
+    "paged in incident.io, not in Opsgenie": 26
+   },
+   "review_items": 3,
+   "route_errors": 0
+  }
+ },
+ "cloudposse-example": {
+  "synthetic": false,
+  "people": 2,
+  "teams": 3,
+  "schedules": 1,
+  "routing_rules": 2,
+  "naive": {
+   "scenarios": 256,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 256,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  }
+ },
+ "dominigeiger-infra": {
+  "synthetic": false,
+  "people": 2,
+  "teams": 1,
+  "schedules": 1,
+  "routing_rules": 1,
+  "naive": {
+   "scenarios": 394,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 394,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  }
+ },
+ "exam-pgr301-infrastructure": {
+  "synthetic": false,
+  "people": 3,
+  "teams": 1,
+  "schedules": 1,
+  "routing_rules": 1,
+  "naive": {
+   "scenarios": 146,
+   "different": 90,
+   "by_cause": {
+    "paged in incident.io, not in Opsgenie": 90
+   },
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 146,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  }
+ },
+ "pgr301-exam-infrastructure": {
+  "synthetic": false,
+  "people": 3,
+  "teams": 2,
+  "schedules": 2,
+  "routing_rules": 2,
+  "naive": {
+   "scenarios": 322,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 322,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  }
+ },
+ "service-alerting-prototype": {
+  "synthetic": false,
+  "people": 2,
+  "teams": 1,
+  "schedules": 1,
+  "routing_rules": 1,
+  "naive": {
+   "scenarios": 250,
+   "different": 208,
+   "by_cause": {
+    "missing pages in incident.io": 83,
+    "different people paged": 125
+   },
+   "review_items": 0,
+   "route_errors": 0
+  },
+  "checked": {
+   "scenarios": 250,
+   "different": 0,
+   "by_cause": {},
+   "review_items": 0,
+   "route_errors": 0
+  }
+ }
+}

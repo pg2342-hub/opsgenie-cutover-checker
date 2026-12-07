@@ -1,0 +1,48 @@
+name: propose
+# Manual: Claude drafts the open review items (Batches API), code checks every draft,
+# then the replay re-runs and the results are committed. Push CI never calls the API.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Drafts per item (the final pass uses 3)"
+        default: "3"
+      only_failed:
+        description: "Redo only items that failed the last check"
+        default: "false"
+permissions:
+  contents: write
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - name: Draft and check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.only_failed }}" = "true" ]; then
+            python -m occ.propose --runs "${{ inputs.runs }}" --only-failed
+          else
+            python -m occ.propose --runs "${{ inputs.runs }}"
+          fi
+      - run: python scripts/run_all.py
+      - name: Commit results
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add results generated
+          git commit -m "Refresh drafts, checks and replay results" || echo "nothing to commit"
+          git push

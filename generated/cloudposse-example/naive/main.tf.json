@@ -1,0 +1,298 @@
+{
+ "terraform": {
+  "required_providers": {
+   "incident": {
+    "source": "incident-io/incident",
+    "version": "~> 7.0"
+   }
+  }
+ },
+ "data": {
+  "incident_user": {
+   "opsgenie_test": {
+    "email": "opsgenie-test@cloudposse.com"
+   },
+   "opsgenie_test_2": {
+    "email": "opsgenie-test-2@cloudposse.com"
+   }
+  }
+ },
+ "resource": {
+  "incident_schedule": {
+   "acme_default": {
+    "name": "acme-default",
+    "timezone": "America/Los_Angeles"
+   }
+  },
+  "incident_schedule_rotation": {
+   "acme_default_acme_default_rotation": {
+    "schedule_id": "${incident_schedule.acme_default.id}",
+    "first_interval_starts_at": "1970-01-01T00:00:00Z",
+    "handovers": [
+     {
+      "interval": 1,
+      "interval_type": "weekly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "working_intervals": [
+     {
+      "weekday": "monday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "tuesday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "wednesday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "thursday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "friday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "saturday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     },
+     {
+      "weekday": "sunday",
+      "start_time": "08:00",
+      "end_time": "20:00"
+     }
+    ],
+    "name": "acme.default.rotation",
+    "users": [
+     "${data.incident_user.opsgenie_test.id}",
+     "${data.incident_user.opsgenie_test_2.id}",
+     "NOBODY"
+    ]
+   }
+  },
+  "incident_alert_source": {
+   "opsgenie_forward": {
+    "name": "Alerts (parallel run)",
+    "source_type": "http"
+   }
+  },
+  "incident_alert_attribute": {
+   "opsgenie_route": {
+    "name": "Opsgenie route",
+    "type": "String",
+    "array": false
+   },
+   "opsgenie_team": {
+    "name": "Opsgenie team",
+    "type": "String",
+    "array": false
+   }
+  },
+  "incident_alert_source_attribute": {
+   "opsgenie_route": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_route.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "(function (a) {\n  var t = a.team, out = [];\n  if (t === \"acme.dev\") {\n    try { if ((((a.tags||[]).some(x => x === \"app:some-service\")))) out.push(\"acme_dev__some_service_0\"); } catch (e) {}\n  }\n  if (t === \"acme\") {\n    try { if (true) out.push(\"acme__default_implied_99\"); } catch (e) {}\n  }\n  return out.length ? ',' + out.join(',') + ',' : 'none';\n})($)",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   },
+   "opsgenie_team": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_team.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "$.team",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "incident_escalation_path": {
+   "acme_dev_some_service_escalation": {
+    "name": "acme.dev.some-service-escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.opsgenie_test.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       }
+      ]
+     }
+    }
+   },
+   "acme_default_on_call": {
+    "name": "acme-default (on-call)",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.acme_default.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "incident_alert_route": {
+   "acme_dev_some_service_0": {
+    "name": "acme_dev__some_service_0",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "contains",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": ",acme_dev__some_service_0,"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.acme_dev_some_service_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   },
+   "acme_default_implied_99": {
+    "name": "acme__default_implied_99",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "contains",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": ",acme__default_implied_99,"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.acme_default_on_call.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   }
+  }
+ }
+}

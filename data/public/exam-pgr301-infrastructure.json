@@ -1,0 +1,105 @@
+{
+ "users": [
+  {
+   "username": "lagasild_opsgenie_first_user@protonmail.com",
+   "full_name": "First User",
+   "timezone": "Europe/Oslo"
+  },
+  {
+   "username": "lagasild_opsgenie_second_user@protonmail.com",
+   "full_name": "Second User",
+   "timezone": "Europe/Oslo"
+  },
+  {
+   "username": "owner@example.com",
+   "full_name": "(existing account owner)",
+   "timezone": "Europe/Oslo"
+  }
+ ],
+ "teams": [
+  {
+   "name": "Exam Team",
+   "members": [
+    {
+     "username": "owner@example.com",
+     "role": "admin"
+    },
+    {
+     "username": "lagasild_opsgenie_first_user@protonmail.com",
+     "role": "user"
+    },
+    {
+     "username": "lagasild_opsgenie_second_user@protonmail.com",
+     "role": "user"
+    }
+   ],
+   "delete_default_resources": false
+  }
+ ],
+ "schedules": [
+  {
+   "name": "Exam Schedule",
+   "timezone": "Europe/Oslo",
+   "team": "Exam Team",
+   "rotations": [
+    {
+     "name": "Exam Schedule",
+     "type": "weekly",
+     "length": 1,
+     "start_date": "2019-06-18T17:30:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "owner@example.com"
+      },
+      {
+       "type": "user",
+       "name": "lagasild_opsgenie_first_user@protonmail.com"
+      },
+      {
+       "type": "user",
+       "name": "lagasild_opsgenie_second_user@protonmail.com"
+      }
+     ],
+     "end_date": "2020-06-20T17:30:00Z",
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 5,
+        "start_min": 0,
+        "end_hour": 23,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "escalations": [],
+ "routing_rules": [
+  {
+   "team": "Exam Team",
+   "name": "default (implied)",
+   "order": 99,
+   "timezone": "Europe/Oslo",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "Exam Schedule"
+   },
+   "implied": true
+  }
+ ],
+ "timezone": "Europe/Oslo",
+ "name": "exam-pgr301-infrastructure",
+ "source": "public",
+ "repo": "olaven/exam-pgr301-infrastructure",
+ "commit": "6dd150d6658ea2bb09df9617f68b19ec5d9782fb",
+ "paths": [
+  "opsgenie.tf"
+ ]
+}

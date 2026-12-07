@@ -1,0 +1,188 @@
+{
+ "users": [
+  {
+   "username": "super@some.domain.com",
+   "full_name": "Super Usersson",
+   "timezone": "Europe/Oslo"
+  },
+  {
+   "username": "user1@some.domain.com",
+   "full_name": "User1 Usersson",
+   "timezone": "Europe/Oslo"
+  },
+  {
+   "username": "user2@some.domain.com",
+   "full_name": "User2 Usersson",
+   "timezone": "Europe/Oslo"
+  }
+ ],
+ "teams": [
+  {
+   "name": "Tier 1",
+   "members": [
+    {
+     "username": "user1@some.domain.com",
+     "role": "user"
+    },
+    {
+     "username": "user2@some.domain.com",
+     "role": "user"
+    }
+   ],
+   "delete_default_resources": false
+  },
+  {
+   "name": "Superadmins",
+   "members": [
+    {
+     "username": "super@some.domain.com",
+     "role": "admin"
+    }
+   ],
+   "delete_default_resources": false
+  }
+ ],
+ "schedules": [
+  {
+   "name": "Tier 1 schedule - Exam deliveries",
+   "timezone": "Europe/Oslo",
+   "team": "Tier 1",
+   "rotations": [
+    {
+     "name": "Tier 1 Schedule Rotation",
+     "type": "hourly",
+     "length": 8,
+     "start_date": "2019-11-04T23:00:00Z",
+     "participants": [
+      {
+       "type": "team",
+       "name": "Tier 1"
+      }
+     ],
+     "end_date": "2019-12-04T08:00:00Z",
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 0,
+        "start_min": 0,
+        "end_hour": 8,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "supermen_schedule_no_sleep",
+   "timezone": "Europe/Oslo",
+   "team": "Superadmins",
+   "rotations": [
+    {
+     "name": "Supermen Schedule Rotation",
+     "type": "hourly",
+     "length": 24,
+     "start_date": "2019-11-04T23:00:00Z",
+     "participants": [
+      {
+       "type": "team",
+       "name": "Superadmins"
+      }
+     ],
+     "end_date": "2019-12-04T08:00:00Z",
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 0,
+        "start_min": 0,
+        "end_hour": 23,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "name": "Give Tier 1 something to do",
+   "team": "Tier 1",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "Tier 1 schedule - Exam deliveries"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 10,
+     "recipient": {
+      "type": "team",
+      "name": "Tier 1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Tier 1 is too slow",
+   "team": "Tier 1",
+   "rules": [
+    {
+     "condition": "if-not-closed",
+     "notify_type": "default",
+     "delay": 60,
+     "recipient": {
+      "type": "team",
+      "name": "Superadmins"
+     }
+    }
+   ]
+  }
+ ],
+ "routing_rules": [
+  {
+   "team": "Tier 1",
+   "name": "default (implied)",
+   "order": 99,
+   "timezone": "Europe/Oslo",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "Tier 1 schedule - Exam deliveries"
+   },
+   "implied": true
+  },
+  {
+   "team": "Superadmins",
+   "name": "default (implied)",
+   "order": 99,
+   "timezone": "Europe/Oslo",
+   "criteria": {
+    "type": "match-all"
+   },
+   "notify": {
+    "type": "schedule",
+    "name": "supermen_schedule_no_sleep"
+   },
+   "implied": true
+  }
+ ],
+ "timezone": "Europe/Oslo",
+ "name": "pgr301-exam-infrastructure",
+ "source": "public",
+ "repo": "bjornosal/pgr301-exam-infrastructure",
+ "commit": "860947bc63e5b0be8d959dae04df7e839577bc05",
+ "paths": [
+  "alert.tf"
+ ]
+}

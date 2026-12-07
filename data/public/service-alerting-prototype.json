@@ -1,0 +1,126 @@
+{
+ "users": [
+  {
+   "username": "${each.key}",
+   "full_name": "${each.value}",
+   "timezone": "Europe/London"
+  },
+  {
+   "username": "admin@example.com",
+   "full_name": "(existing account owner)",
+   "timezone": "Europe/London"
+  }
+ ],
+ "teams": [
+  {
+   "name": "test",
+   "members": [
+    {
+     "username": "test1@example.com",
+     "role": "user"
+    },
+    {
+     "username": "admin@example.com",
+     "role": "user"
+    }
+   ],
+   "delete_default_resources": true
+  }
+ ],
+ "schedules": [
+  {
+   "name": "default_schedule",
+   "timezone": "Europe/London",
+   "team": "test",
+   "rotations": [
+    {
+     "name": "rotation",
+     "type": "hourly",
+     "length": 6,
+     "start_date": "2019-06-18T00:00:00Z",
+     "participants": [
+      {
+       "type": "user",
+       "name": "test1@example.com"
+      },
+      {
+       "type": "user",
+       "name": "admin@example.com"
+      }
+     ],
+     "time_restriction": {
+      "type": "time-of-day",
+      "restrictions": [
+       {
+        "start_hour": 9,
+        "start_min": 0,
+        "end_hour": 17,
+        "end_min": 0
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "name": "default_escalation",
+   "team": "test",
+   "rules": [
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 0,
+     "recipient": {
+      "type": "schedule",
+      "name": "default_schedule"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "next",
+     "delay": 5,
+     "recipient": {
+      "type": "schedule",
+      "name": "default_schedule"
+     }
+    },
+    {
+     "condition": "if-not-acked",
+     "notify_type": "default",
+     "delay": 10,
+     "recipient": {
+      "type": "user",
+      "name": "admin@example.com"
+     }
+    }
+   ]
+  }
+ ],
+ "routing_rules": [
+  {
+   "team": "test",
+   "name": "test_routing",
+   "order": 0,
+   "timezone": "Europe/London",
+   "criteria": {
+    "type": "match-all",
+    "conditions": []
+   },
+   "notify": {
+    "type": "escalation",
+    "name": "default_escalation"
+   }
+  }
+ ],
+ "timezone": "Europe/London",
+ "name": "service-alerting-prototype",
+ "source": "public",
+ "repo": "t-young31/service-alerting-prototype",
+ "commit": "698e65996061dde8095c0b8d60c6ec598b2f023f",
+ "paths": [
+  "main.tf",
+  "config.sample.yaml"
+ ]
+}

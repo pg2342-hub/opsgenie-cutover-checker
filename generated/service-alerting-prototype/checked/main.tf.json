@@ -1,0 +1,263 @@
+{
+ "terraform": {
+  "required_providers": {
+   "incident": {
+    "source": "incident-io/incident",
+    "version": "~> 7.0"
+   }
+  }
+ },
+ "data": {
+  "incident_user": {
+   "test1": {
+    "email": "test1@example.com"
+   },
+   "admin": {
+    "email": "admin@example.com"
+   }
+  }
+ },
+ "resource": {
+  "incident_schedule": {
+   "default_schedule": {
+    "name": "default_schedule",
+    "timezone": "Europe/London"
+   },
+   "default_schedule_next_on_call": {
+    "name": "default_schedule (next on-call)",
+    "timezone": "Europe/London"
+   }
+  },
+  "incident_schedule_rotation": {
+   "default_schedule_rotation": {
+    "schedule_id": "${incident_schedule.default_schedule.id}",
+    "first_interval_starts_at": "2019-06-18T00:00:00Z",
+    "handovers": [
+     {
+      "interval": 6,
+      "interval_type": "hourly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "working_intervals": [
+     {
+      "weekday": "monday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "tuesday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "wednesday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "thursday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "friday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "saturday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     },
+     {
+      "weekday": "sunday",
+      "start_time": "09:00",
+      "end_time": "17:00"
+     }
+    ],
+    "name": "rotation",
+    "users": [
+     "${data.incident_user.test1.id}",
+     "${data.incident_user.admin.id}"
+    ]
+   },
+   "default_schedule_next_on_call_rotation": {
+    "schedule_id": "${incident_schedule.default_schedule_next_on_call.id}",
+    "first_interval_starts_at": "2019-06-18T00:00:00Z",
+    "handovers": [
+     {
+      "interval": 6,
+      "interval_type": "hourly"
+     }
+    ],
+    "scheduling_mode": "sequential",
+    "name": "rotation",
+    "users": [
+     "${data.incident_user.admin.id}",
+     "${data.incident_user.test1.id}"
+    ]
+   }
+  },
+  "incident_alert_source": {
+   "opsgenie_forward": {
+    "name": "Alerts (parallel run)",
+    "source_type": "http"
+   }
+  },
+  "incident_alert_attribute": {
+   "opsgenie_route": {
+    "name": "Opsgenie route",
+    "type": "String",
+    "array": false
+   },
+   "opsgenie_team": {
+    "name": "Opsgenie team",
+    "type": "String",
+    "array": false
+   }
+  },
+  "incident_alert_source_attribute": {
+   "opsgenie_route": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_route.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "(function (a) {\n  var t = a.team;\n  if (t === \"test\") {\n    if (true) return \"test__test_routing_0\";\n    return 'none';\n  }\n  return 'none';\n})($)",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   },
+   "opsgenie_team": {
+    "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+    "alert_attribute_id": "${incident_alert_attribute.opsgenie_team.id}",
+    "expression": {
+     "start_from": "payload",
+     "operation": [
+      {
+       "parse": {
+        "function": "$.team",
+        "as": "String"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "incident_escalation_path": {
+   "default_escalation": {
+    "name": "default_escalation",
+    "start": "main",
+    "sequences": {
+     "main": {
+      "nodes": [
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.default_schedule.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        },
+        "id": "start"
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "schedule",
+           "id": "${incident_schedule.default_schedule_next_on_call.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       },
+       {
+        "level": {
+         "targets": [
+          {
+           "type": "user",
+           "id": "${data.incident_user.admin.id}",
+           "interruption_level": "high"
+          }
+         ],
+         "time_to_ack_seconds": 300,
+         "ack_mode": "first"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "incident_alert_route": {
+   "test_test_routing_0": {
+    "name": "test__test_routing_0",
+    "enabled": true,
+    "is_private": false,
+    "alert_sources": [
+     {
+      "alert_source_id": "${incident_alert_source.opsgenie_forward.id}",
+      "condition_groups": []
+     }
+    ],
+    "condition_groups": [
+     {
+      "conditions": [
+       {
+        "subject": "alert.attributes.${incident_alert_attribute.opsgenie_route.id}",
+        "operation": "one_of",
+        "param_bindings": [
+         {
+          "array_value": [
+           {
+            "literal": "test__test_routing_0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "expressions": [],
+    "grouping_config": {
+     "default": {
+      "enabled": false
+     }
+    },
+    "message_config": {
+     "destinations": []
+    },
+    "escalation_config": {
+     "auto_cancel_escalations": true,
+     "escalation_targets": [
+      {
+       "escalation_paths": {
+        "array_value": [
+         {
+          "literal": "${incident_escalation_path.default_escalation.id}"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "incident_config": {
+     "enabled": false
+    }
+   }
+  }
+ }
+}
